@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QOQO Nails | Premium Nail Art Studio Wien</title>
+    <meta name="description" content="QOQO Nails — Premium Nail Art Studio in Wien. Gel Maniküre, Nail Art, Acryl Verlängerung & Spa Pediküre. Wo Präzision auf Eleganz trifft. Jetzt Termin buchen.">
+    <meta name="keywords" content="Nagelstudio Wien, Nail Art Wien, Gel Maniküre Wien, Acryl Nägel Wien, Nagelstudio 1140 Wien, Pediküre Wien, QOQO Nails, Premium Nails Wien, Nagelverlängerung Wien, Nageldesign Wien">
+    <meta name="author" content="QOQO Nails">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="QOQO Nails | Premium Nail Art Studio Wien">
+    <meta property="og:description" content="Wo Präzision auf Eleganz trifft. Premium Nagelbehandlungen in Wien.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/emblem.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="256x256" href="assets/images/favicon.png">
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+    <!-- ===== SPLASH SCREEN ===== -->
+    <div class="splash" id="splash">
+        <div class="splash-bg">
+            <div class="splash-orb splash-orb-1"></div>
+            <div class="splash-orb splash-orb-2"></div>
+        </div>
+        <div class="splash-content" id="splash-click">
+            <img src="assets/images/splash-logo.jpeg" alt="QOQO Nails" class="splash-logo">
+            <div class="splash-enter">
+                <span>Tippen zum Eintreten</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== VIDEO INTRO (Don) ===== -->
+    <div class="video-intro" id="video-intro">
+        <video id="intro-video" playsinline>
+            <source src="assets/video/don.mp4" type="video/mp4">
+        </video>
+        <button class="video-skip" id="video-skip">Überspringen</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="#hero" class="nav-logo">
+            <img src="assets/images/emblem.png" alt="QOQO Nails">
+        </a>
+        <ul class="nav-links">
+            <li><a href="#services">Leistungen</a></li>
+            <li><a href="#gallery">Galerie</a></li>
+            <li><a href="#about">Über Uns</a></li>
+            <li><a href="#testimonials">Bewertungen</a></li>
+            <li><a href="#contact">Kontakt</a></li>
+            <li><a href="tel:+436767611229" class="nav-cta">Termin Buchen</a></li>
+        </ul>
+        <div class="mobile-menu-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav">
+        <a href="#hero">Home</a>
+        <a href="#services">Leistungen</a>
+        <a href="#gallery">Galerie</a>
+        <a href="#about">Über Uns</a>
+        <a href="#testimonials">Bewertungen</a>
+        <a href="#contact">Kontakt</a>
+        <a href="tel:+436767611229" class="btn btn-primary" style="margin-top:20px;">Termin Buchen</a>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+        <!-- Animated Background Orbs -->
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-orb hero-orb-3"></div>
+
+        <div class="hero-content">
+            <p class="hero-label">Premium Nail Art Studio Wien</p>
+            <h1 class="hero-title">
+                <span class="hero-typed-line" id="hero-line1"></span>
+                <img src="assets/images/qoqo-3d-logo.png" alt="QOQO Nails" class="hero-inline-logo hero-logo-animated" id="hero-logo">
+                <em class="hero-typed-line" id="hero-line2"></em>
+            </h1>
+            <p class="hero-subtitle hero-delayed">Gel Nägel &middot; Russische Maniküre &middot; Shellac &middot; Nageldesign</p>
+            <div class="hero-buttons hero-delayed">
+                <a href="tel:+436767611229" class="btn btn-primary">Termin Vereinbaren</a>
+                <a href="#services" class="btn btn-secondary">Entdecken</a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ===== MARQUEE ===== -->
+    <div class="marquee-section">
+        <div class="marquee-track">
+            <div class="marquee-content">
+                <span>Gel Nägel</span><div class="marquee-dot"></div>
+                <span>Russische Maniküre</span><div class="marquee-dot"></div>
+                <span>Shellac</span><div class="marquee-dot"></div>
+                <span>Japanische Maniküre</span><div class="marquee-dot"></div>
+                <span>Frenchtechnik</span><div class="marquee-dot"></div>
+                <span>Nageldesign</span><div class="marquee-dot"></div>
+                <span>Soft Precision</span><div class="marquee-dot"></div>
+                <span>Premium Quality</span><div class="marquee-dot"></div>
+            </div>
+            <div class="marquee-content" aria-hidden="true">
+                <span>Gel Nägel</span><div class="marquee-dot"></div>
+                <span>Russische Maniküre</span><div class="marquee-dot"></div>
+                <span>Shellac</span><div class="marquee-dot"></div>
+                <span>Japanische Maniküre</span><div class="marquee-dot"></div>
+                <span>Frenchtechnik</span><div class="marquee-dot"></div>
+                <span>Nageldesign</span><div class="marquee-dot"></div>
+                <span>Soft Precision</span><div class="marquee-dot"></div>
+                <span>Premium Quality</span><div class="marquee-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SERVICES ===== -->
+    <section class="services" id="services">
+        <!-- Services Hero Header -->
+        <div class="services-hero reveal">
+            <div class="services-hero-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.09 6.26L20.18 9l-4.91 4.18L16.73 20 12 16.27 7.27 20l1.46-6.82L3.82 9l6.09-.74L12 2z"/></svg>
+            </div>
+            <h2 class="services-hero-title">Services</h2>
+            <p class="services-hero-subtitle"><em>Perfektion in jedem Detail</em></p>
+            <div class="section-label"></div>
+        </div>
+
+        <!-- Nageldesign Card -->
+        <div class="price-card reveal">
+            <div class="price-card-header">
+                <div class="price-card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.09 6.26L20.18 9l-4.91 4.18L16.73 20 12 16.27 7.27 20l1.46-6.82L3.82 9l6.09-.74L12 2z"/></svg>
+                </div>
+                <h3 class="price-card-title">Nageldesign</h3>
+                <div class="section-label"></div>
+            </div>
+            <ul class="price-list">
+                <li class="price-item price-item--highlight">
+                    <span class="price-name">Gel-Neues Set</span>
+                    <span class="price-badge">Beliebt</span>
+                    <span class="price-amount">ab <span class="price-euro">&euro;</span> <span class="price-num">55</span></span>
+                </li>
+                <li class="price-item">
+                    <span class="price-name">Gel-Nachfüllung</span>
+                    <span class="price-amount">ab <span class="price-euro">&euro;</span> <span class="price-num">45</span></span>
+                </li>
+                <li class="price-item price-item--highlight">
+                    <span class="price-name">Russische Maniküre</span>
+                    <span class="price-badge">Beliebt</span>
+                    <span class="price-amount"><span class="price-euro">&euro;</span> <span class="price-num">35</span></span>
+                </li>
+                <li class="price-item">
+                    <span class="price-name">Shellac Maniküre</span>
+                    <span class="price-amount"><span class="price-euro">&euro;</span> <span class="price-num">35</span></span>
+                </li>
+                <li class="price-item">
+                    <span class="price-name">Klassische Maniküre</span>
+                    <span class="price-amount"><span class="price-euro">&euro;</span> <span class="price-num">30</span></span>
+                </li>
+                <li class="price-item">
+                    <span class="price-name">Japanische Maniküre</span>
+                    <span class="price-amount"><span class="price-euro">&euro;</span> <span class="price-num">30</span></span>
+                </li>
+                <li class="price-item">
+                    <span class="price-name">Nagelbeisser-Behandlung</span>
+                    <span class="price-amount">ab <span class="price-euro">&euro;</span> <span class="price-num">55</span></span>
+                </li>
+                <li class="price-item">
+                    <span class="price-name">Kunstnägel-Entfernung (inkl. Maniküre)</span>
+                    <span class="price-amount"><span class="price-euro">&euro;</span> <span class="price-num">25</span></span>
+                </li>
+                <li class="price-item">
+                    <span class="price-name">Paraffin-Behandlung</span>
+                    <span class="price-amount"><span class="price-euro">&euro;</span> <span class="price-num">20</span></span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Extras Card -->
+        <div class="price-card reveal">
+            <div class="price-card-header">
+                <div class="price-card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <h3 class="price-card-title">Extras</h3>
+                <div class="section-label"></div>
+            </div>
+            <ul class="price-list">
+                <li class="price-item">
+                    <span class="price-name">Kleine Maniküre (bei Kunstnägeln)</span>
+                    <span class="price-amount"><span class="price-euro">&euro;</span> <span class="price-num">5</span></span>
+                </li>
+                <li class="price-item">
+                    <span class="price-name">Muster &amp; Steine (pro Nagel)</span>
+                    <span class="price-amount"><span class="price-euro">&euro;</span> <span class="price-num">2</span></span>
+                </li>
+                <li class="price-item">
+                    <span class="price-name">Frenchtechnik</span>
+                    <span class="price-amount"><span class="price-euro">&euro;</span> <span class="price-num">5</span></span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Footer & CTA -->
+        <div class="services-footer reveal">
+            <p>Alle Preise inkl. MwSt. &middot; Individuelle Beratung auf Anfrage</p>
+            <a href="tel:+436767611229" class="btn btn-primary">Jetzt Termin Buchen</a>
+        </div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <section class="gallery" id="gallery">
+        <div class="section-header reveal">
+            <p class="section-label">Inspiration</p>
+            <h2 class="section-title">Unsere Arbeiten</h2>
+            <p class="section-subtitle">Lassen Sie sich von unseren neuesten Kreationen inspirieren.</p>
+        </div>
+        <div class="gallery-grid stagger-children">
+            <div class="gallery-item large reveal">
+                <div class="gallery-placeholder" style="background: linear-gradient(135deg, var(--pink-soft), var(--rose));">
+                    <span class="gallery-placeholder-text">Gel Maniküre</span>
+                </div>
+                <div class="gallery-overlay"><span class="gallery-caption">Gel Maniküre</span></div>
+            </div>
+            <div class="gallery-item reveal">
+                <div class="gallery-placeholder" style="background: linear-gradient(135deg, var(--cream), var(--rose-gold-light));">
+                    <span class="gallery-placeholder-text">Nail Art</span>
+                </div>
+                <div class="gallery-overlay"><span class="gallery-caption">Nail Art</span></div>
+            </div>
+            <div class="gallery-item reveal">
+                <div class="gallery-placeholder" style="background: linear-gradient(135deg, var(--sage), var(--cream));">
+                    <span class="gallery-placeholder-text">Natural Nails</span>
+                </div>
+                <div class="gallery-overlay"><span class="gallery-caption">Natural Nails</span></div>
+            </div>
+            <div class="gallery-item reveal">
+                <div class="gallery-placeholder" style="background: linear-gradient(135deg, var(--pink-medium), var(--taupe));">
+                    <span class="gallery-placeholder-text">Acryl</span>
+                </div>
+                <div class="gallery-overlay"><span class="gallery-caption">Acryl Verlängerung</span></div>
+            </div>
+            <div class="gallery-item reveal">
+                <div class="gallery-placeholder" style="background: linear-gradient(135deg, var(--rose-gold), var(--pink-soft));">
+                    <span class="gallery-placeholder-text">Braut</span>
+                </div>
+                <div class="gallery-overlay"><span class="gallery-caption">Braut Paket</span></div>
+            </div>
+        </div>
+        <p class="gallery-note reveal">Echte Fotos unserer Arbeiten folgen in Kürze</p>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <div class="about-image reveal-left">
+                <div class="about-image-wrapper">
+                    <img src="assets/images/gallery-6.png" alt="QOQO Nails Studio Wien" loading="lazy">
+                </div>
+                <div class="about-badge">
+                    <div class="about-badge-inner">
+                        <div class="about-badge-number">5+</div>
+                        <div class="about-badge-text">Jahre Erfahrung</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-text reveal-right">
+                <h3>Wo <em>Präzision</em> auf<br>Eleganz trifft</h3>
+                <p>QOQO Nails steht für höchste Qualität und individuelle Beratung. In unserem Studio in Wien verwenden wir ausschließlich Premium-Produkte und modernste Techniken.</p>
+                <p>Unser Team aus erfahrenen Nail Artists kreiert für Sie einzigartige Designs — von klassisch elegant bis trendy und extravagant. Ihre Zufriedenheit ist unser Antrieb.</p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <div class="about-feature-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <span>Premium Produkte</span>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <span>Höchste Hygiene</span>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <span>Individuelle Beratung</span>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <span>Entspannte Atmosphäre</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header reveal">
+            <p class="section-label">Kundenstimmen</p>
+            <h2 class="section-title">Was unsere Kundinnen sagen</h2>
+        </div>
+        <div class="testimonials-grid stagger-children">
+            <div class="testimonial-card reveal">
+                <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="testimonial-quote">&bdquo;Die beste Nail Experience, die ich je hatte! Das Team ist unglaublich talentiert und die Atmosphäre im Studio ist so entspannend.&ldquo;</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">S</div>
+                    <div>
+                        <div class="testimonial-name">Sarah M.</div>
+                        <div class="testimonial-role">Stammkundin seit 2023</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal">
+                <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="testimonial-quote">&bdquo;Endlich ein Nagelstudio, das wirklich versteht was ich will. Die Nail Art Designs sind einfach Kunst!&ldquo;</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">L</div>
+                    <div>
+                        <div class="testimonial-name">Laura K.</div>
+                        <div class="testimonial-role">Stammkundin seit 2024</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal">
+                <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="testimonial-quote">&bdquo;Premium-Qualität und so eine herzliche Betreuung. Meine Nägel waren noch nie so schön — ich komme immer wieder!&ldquo;</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">M</div>
+                    <div>
+                        <div class="testimonial-name">Maria T.</div>
+                        <div class="testimonial-role">Stammkundin seit 2022</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact" id="contact">
+        <div class="section-header reveal">
+            <p class="section-label">Kontakt</p>
+            <h2 class="section-title">Bereit für perfekte Nägel?</h2>
+            <p class="section-subtitle">Buchen Sie jetzt Ihren Termin und erleben Sie Premium-Nagelpflege in entspannter Atmosphäre.</p>
+        </div>
+        <div class="contact-content">
+            <div class="contact-info reveal-left">
+                <h3>Wir freuen uns<br>auf Ihren Besuch</h3>
+                <p>Vereinbaren Sie Ihren Wunschtermin telefonisch oder besuchen Sie uns direkt in unserem Studio in Wien.</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <div>
+                            <div class="contact-item-label">Adresse</div>
+                            <div class="contact-item-value"><a href="https://maps.google.com/?q=Hadikgasse+62,+1140+Wien" target="_blank" rel="noopener">Hadikgasse 62, 1140 Wien</a></div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+                        </div>
+                        <div>
+                            <div class="contact-item-label">Telefon</div>
+                            <div class="contact-item-value"><a href="tel:+436767611229">0676 7611229</a></div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <div>
+                            <div class="contact-item-label">Öffnungszeiten</div>
+                            <div class="contact-item-value">Mo&ndash;Fr: 10:00 &ndash; 19:00<br>Sa: 10:00 &ndash; 16:00</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </div>
+                        <div>
+                            <div class="contact-item-label">Instagram</div>
+                            <div class="contact-item-value"><a href="https://instagram.com/qoqo_nails" target="_blank" rel="noopener">@qoqo_nails</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-map reveal-right">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2660.2!2d16.3195!3d48.1952!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476d078f7c0bfb35%3A0x0!2sHadikgasse%2062%2C%201140%20Wien!5e0!3m2!1sde!2sat!4v1700000000000!5m2!1sde!2sat"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="QOQO Nails Standort">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== INSTAGRAM CTA ===== -->
+    <section class="instagram-cta">
+        <p class="section-label reveal">Folge uns</p>
+        <h2 class="reveal">Inspiration auf Instagram</h2>
+        <p class="reveal">Entdecken Sie unsere neuesten Designs und Behind-the-Scenes auf Instagram.</p>
+        <a href="https://instagram.com/qoqo_nails" target="_blank" rel="noopener" class="instagram-handle reveal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+            @qoqo_nails
+        </a>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="assets/images/logo-white.png" alt="QOQO Nails" class="footer-brand-logo">
+                <p>Premium Nail Art Studio in Wien. Wo Präzision auf Eleganz trifft.</p>
+                <div class="footer-social">
+                    <a href="https://instagram.com/qoqo_nails" target="_blank" rel="noopener" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    </a>
+                    <a href="#" aria-label="TikTok">
+                        <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+                    </a>
+                    <a href="#" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#services">Leistungen</a></li>
+                    <li><a href="#gallery">Galerie</a></li>
+                    <li><a href="#about">Über Uns</a></li>
+                    <li><a href="#contact">Kontakt</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Leistungen</h4>
+                <ul>
+                    <li><a href="#services">Gel &ndash; Neues Set</a></li>
+                    <li><a href="#services">Russische Maniküre</a></li>
+                    <li><a href="#services">Shellac Maniküre</a></li>
+                    <li><a href="#services">Klassische Maniküre</a></li>
+                    <li><a href="#services">Extras</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Rechtliches</h4>
+                <ul>
+                    <li><a href="#">Impressum</a></li>
+                    <li><a href="#">Datenschutz</a></li>
+                    <li><a href="#">AGB</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="current-year">2026</span> QOQO Nails. Alle Rechte vorbehalten.</p>
+            <p>Made with 💅 in Vienna</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js?v=4"></script>
+</body>
+</html>
