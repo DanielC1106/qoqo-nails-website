@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kerstin · Nähe & Normalität in Wien</title>
+<meta name="description" content="Warmherzige Begleitung in Wien — Nähe, Ruhe und echte Verbindung. Diskret, respektvoll, auf Augenhöhe." />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#FBF7F1" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#2A2320" media="(prefers-color-scheme: dark)" />
+
+<style>
+/* ============================================================
+   FARBEN — ECHTE FARBEN HIER EINTRAGEN
+   ------------------------------------------------------------
+   Dies ist die EINZIGE Stelle, an der Farben definiert werden.
+   Sobald die exakten Hex-Werte von kerstinbestmasseurin.net
+   vorliegen, einfach hier ersetzen — der Rest der Seite passt
+   sich automatisch an. (Aktuell: warme Platzhalter-Palette.)
+   Harte Regeln eingehalten: KEIN Gold, KEIN Schwarz, KEIN Rot.
+   ============================================================ */
+:root {
+  /* — LIGHT (heller Modus) — */
+  --bg:            #FBF7F1;  /* Hintergrund: Creme / Hafer          */
+  --surface:       #F2E9DD;  /* Karten & Flächen: warmer Sand       */
+  --surface-2:     #EFE4D6;  /* zweite Fläche (etwas kräftiger)     */
+  --text:          #463C34;  /* Haupttext: warmes Braun (kein Schwarz) */
+  --text-muted:    #7C6F63;  /* gedämpfter Text                     */
+  --accent:        #C58B77;  /* Akzent: weiche Ton-Rose / Clay      */
+  --accent-soft:   #E8CDBF;  /* Akzent hell (Flächen)               */
+  --accent-2:      #94A487;  /* Akzent 2: sanftes Salbei-Grün       */
+  --border:        #E7DACB;  /* Ränder                              */
+  --shadow:        rgba(70, 60, 52, 0.10);
+
+  /* Typografie (systemeigene Stacks → schnell, offline, ohne Tracking) */
+  --font-head: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Rhythmus & Form */
+  --radius:      22px;
+  --radius-lg:   34px;
+  --maxw:        1080px;
+  --ease:        cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* — DARK (dunkler Modus, warm — nie Schwarz) — */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:          #2A2320;
+    --surface:     #352C27;
+    --surface-2:   #3D332D;
+    --text:        #EDE4DA;
+    --text-muted:  #B7A99B;
+    --accent:      #D79E8B;
+    --accent-soft: #4A3A32;
+    --accent-2:    #A7B394;
+    --border:      #46392F;
+    --shadow:      rgba(0, 0, 0, 0.30);
+  }
+}
+/* Manueller Umschalter gewinnt in beide Richtungen */
+:root[data-theme="dark"] {
+  --bg:          #2A2320;
+  --surface:     #352C27;
+  --surface-2:   #3D332D;
+  --text:        #EDE4DA;
+  --text-muted:  #B7A99B;
+  --accent:      #D79E8B;
+  --accent-soft: #4A3A32;
+  --accent-2:    #A7B394;
+  --border:      #46392F;
+  --shadow:      rgba(0, 0, 0, 0.30);
+}
+
+/* ============================================================
+   BASIS
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.075rem);
+  line-height: 1.7;
+  letter-spacing: 0.1px;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.6s var(--ease), color 0.6s var(--ease);
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: 0.2px;
+  margin: 0 0 0.5em;
+}
+h1 { font-size: clamp(2.3rem, 1.6rem + 3.2vw, 3.9rem); }
+h2 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.6rem); }
+h3 { font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem); }
+
+p { margin: 0 0 1.1em; }
+a { color: inherit; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+section { padding-block: clamp(3.5rem, 8vw, 7rem); }
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.lead { font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem); color: var(--text-muted); }
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+}
+.nav.scrolled { border-bottom-color: var(--border); }
+.nav__inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding-block: 0.9rem;
+}
+.brand {
+  font-family: var(--font-head);
+  font-size: 1.4rem; letter-spacing: 0.5px;
+  text-decoration: none; color: var(--text);
+  display: inline-flex; align-items: center; gap: 0.55rem;
+}
+.brand::before {
+  content: ""; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--accent);
+}
+.nav__links { display: flex; align-items: center; gap: 1.75rem; }
+.nav__links a {
+  text-decoration: none; color: var(--text-muted);
+  font-size: 0.95rem; position: relative; padding: 0.2rem 0;
+  transition: color 0.3s var(--ease);
+}
+.nav__links a::after {
+  content: ""; position: absolute; left: 0; bottom: -2px;
+  width: 0; height: 1.5px; background: var(--accent);
+  transition: width 0.35s var(--ease);
+}
+.nav__links a:hover { color: var(--text); }
+.nav__links a:hover::after { width: 100%; }
+
+.theme-toggle {
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); width: 40px; height: 40px; border-radius: 50%;
+  cursor: pointer; display: inline-grid; place-items: center;
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease), border-color 0.3s var(--ease);
+  flex: none;
+}
+.theme-toggle:hover { transform: rotate(-12deg); border-color: var(--accent); }
+.theme-toggle svg { width: 19px; height: 19px; }
+.theme-toggle .moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun,
+html:not([data-theme="light"]) .theme-toggle .sun { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .sun  { display: none; }
+  :root:not([data-theme="light"]) .theme-toggle .moon { display: block; }
+}
+:root[data-theme="dark"] .theme-toggle .sun  { display: none; }
+:root[data-theme="dark"] .theme-toggle .moon { display: block; }
+:root[data-theme="light"] .theme-toggle .sun  { display: block; }
+:root[data-theme="light"] .theme-toggle .moon { display: none; }
+
+.nav__burger { display: none; }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  padding: 0.85rem 1.7rem; border-radius: 100px;
+  font-size: 0.98rem; font-weight: 500; text-decoration: none;
+  cursor: pointer; border: 1px solid transparent;
+  transition: transform 0.3s var(--ease), background 0.3s var(--ease),
+              box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.btn--primary {
+  background: var(--accent); color: #FFF9F5;
+  box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.btn--primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -8px color-mix(in srgb, var(--accent) 75%, transparent); }
+.btn--ghost { background: transparent; color: var(--text); border-color: var(--border); }
+.btn--ghost:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+/* ============================================================
+   HERO — ANKOMMEN
+   ============================================================ */
+.hero {
+  position: relative; overflow: hidden;
+  padding-block: clamp(3rem, 7vw, 5.5rem) clamp(3.5rem, 8vw, 7rem);
+}
+.hero::before,
+.hero::after {
+  content: ""; position: absolute; border-radius: 50%;
+  filter: blur(70px); opacity: 0.5; z-index: 0; pointer-events: none;
+}
+.hero::before {
+  width: 46vw; height: 46vw; max-width: 560px; max-height: 560px;
+  top: -12%; right: -8%;
+  background: radial-gradient(circle at 30% 30%, var(--accent-soft), transparent 70%);
+}
+.hero::after {
+  width: 40vw; height: 40vw; max-width: 480px; max-height: 480px;
+  bottom: -18%; left: -10%;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent-2) 45%, transparent), transparent 70%);
+}
+.hero__grid {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(2rem, 5vw, 4rem); align-items: center;
+}
+.hero__claim { max-width: 34ch; }
+.hero h1 span { color: var(--accent); }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.75rem; }
+
+.hero__photo {
+  position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius-lg);
+  overflow: hidden; background: var(--surface);
+  box-shadow: 0 30px 60px -30px var(--shadow);
+  border: 1px solid var(--border);
+}
+/* Platzhalter-Foto (durch echtes Bild ersetzen: <img> statt .ph einsetzen) */
+.ph {
+  position: absolute; inset: 0;
+  display: grid; place-items: center; text-align: center;
+  color: var(--text-muted); gap: 0.5rem;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent-soft) 60%, var(--surface)) 0%, var(--surface) 55%, var(--surface-2) 100%);
+  font-size: 0.85rem; letter-spacing: 0.08em;
+}
+.ph svg { width: 34px; height: 34px; opacity: 0.55; }
+.ph small { display: block; opacity: 0.75; }
+
+/* diskreter 18+ / Diskretionshinweis */
+.disclaimer {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  margin-top: 2rem; padding: 0.55rem 1rem;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 100px; font-size: 0.82rem; color: var(--text-muted);
+}
+.disclaimer .dot {
+  width: 22px; height: 22px; border-radius: 50%; flex: none;
+  display: grid; place-items: center; font-size: 0.66rem; font-weight: 700;
+  background: var(--accent-soft); color: var(--accent);
+}
+
+/* ============================================================
+   ÜBER MICH
+   ============================================================ */
+.about__grid {
+  display: grid; grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(2rem, 5vw, 4rem); align-items: center;
+}
+.about__photo { aspect-ratio: 3 / 4; }
+
+/* ============================================================
+   GEMEINSAME ZEIT (GFE)
+   ============================================================ */
+.cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem; margin-top: 2.5rem;
+}
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.75rem;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px var(--shadow); border-color: var(--accent-soft); }
+.card__icon {
+  width: 48px; height: 48px; border-radius: 14px; margin-bottom: 1.1rem;
+  display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent);
+}
+.card__icon svg { width: 24px; height: 24px; }
+.card h3 { margin-bottom: 0.4rem; }
+.card p { margin: 0; color: var(--text-muted); font-size: 0.97rem; }
+
+/* ============================================================
+   GRUNDSÄTZE
+   ============================================================ */
+.principles { background: var(--surface-2); }
+.principles__grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem 2.5rem; margin-top: 2.5rem;
+}
+.principle { display: flex; gap: 1rem; align-items: flex-start; }
+.principle__num {
+  font-family: var(--font-head); font-size: 1.5rem; color: var(--accent);
+  line-height: 1; flex: none; width: 2.2rem;
+}
+.principle h3 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+.principle p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+
+/* ============================================================
+   GALERIE
+   ============================================================ */
+.gallery {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1rem; margin-top: 2.5rem;
+}
+.gallery__item {
+  position: relative; border-radius: var(--radius); overflow: hidden;
+  aspect-ratio: 3 / 4; border: 1px solid var(--border);
+}
+.gallery__item:nth-child(2) { aspect-ratio: 3 / 4; transform: translateY(1.5rem); }
+.gallery__item img { width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.8s var(--ease); }
+.gallery__item:hover img { transform: scale(1.05); }
+.gallery__note { text-align: center; margin-top: 2rem; color: var(--text-muted); font-size: 0.9rem; }
+
+/* ============================================================
+   BUCHUNGSZEITEN
+   ============================================================ */
+.hours { background: var(--surface-2); }
+.hours__grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem; margin-top: 2.5rem; max-width: 720px;
+}
+.hours__row {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 100px; padding: 0.85rem 1.4rem;
+}
+.hours__row span:first-child { color: var(--text); font-weight: 500; }
+.hours__row span:last-child { color: var(--text-muted); font-size: 0.92rem; }
+.hours__note {
+  margin-top: 1.75rem; padding: 1.1rem 1.4rem; max-width: 720px;
+  background: var(--accent-soft); color: var(--text);
+  border-radius: var(--radius); font-size: 0.95rem;
+}
+
+/* ============================================================
+   KONTAKT
+   ============================================================ */
+.contact__card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: clamp(2rem, 5vw, 3.5rem);
+  text-align: center; max-width: 620px; margin-inline: auto;
+  box-shadow: 0 30px 60px -40px var(--shadow);
+}
+.contact__methods {
+  display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center;
+  margin-top: 1.75rem;
+}
+.contact__hint { margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-muted); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  border-top: 1px solid var(--border);
+  padding-block: 2.5rem; color: var(--text-muted); font-size: 0.86rem;
+}
+.footer__inner { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
+.footer a { color: var(--text-muted); text-decoration: none; }
+.footer a:hover { color: var(--accent); }
+.footer__legal { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+
+/* ============================================================
+   ANIMATION — sanftes Einblenden
+   ============================================================ */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ============================================================
+   RESPONSIV
+   ============================================================ */
+@media (max-width: 860px) {
+  .hero__grid, .about__grid { grid-template-columns: 1fr; }
+  .about__photo { order: -1; max-width: 420px; }
+  .hero__photo { max-width: 440px; margin-inline: auto; }
+  .gallery__item:nth-child(2) { transform: none; }
+
+  .nav__links {
+    position: fixed; inset: 0 0 0 auto; width: min(78vw, 320px);
+    flex-direction: column; align-items: flex-start; justify-content: center;
+    gap: 1.75rem; padding: 2rem;
+    background: var(--surface); border-left: 1px solid var(--border);
+    transform: translateX(100%); transition: transform 0.45s var(--ease);
+    z-index: 60;
+  }
+  .nav__links.open { transform: translateX(0); }
+  .nav__links a { font-size: 1.15rem; color: var(--text); }
+  .nav__burger {
+    display: inline-grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--border);
+    cursor: pointer; z-index: 61;
+  }
+  .nav__burger span {
+    display: block; width: 20px; height: 2px; background: var(--text);
+    position: relative; transition: transform 0.35s var(--ease), opacity 0.2s var(--ease);
+  }
+  .nav__burger span::before, .nav__burger span::after {
+    content: ""; position: absolute; left: 0; width: 20px; height: 2px; background: var(--text);
+    transition: transform 0.35s var(--ease);
+  }
+  .nav__burger span::before { top: -6px; }
+  .nav__burger span::after { top: 6px; }
+  .nav__burger.open span { background: transparent; }
+  .nav__burger.open span::before { transform: translateY(6px) rotate(45deg); }
+  .nav__burger.open span::after { transform: translateY(-6px) rotate(-45deg); }
+}
+@media (max-width: 540px) {
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .footer__inner { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================ NAV ============================ -->
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a href="#ankommen" class="brand">Kerstin</a>
+    <!-- PLATZHALTER: „Kerstin" ggf. durch Künstlernamen ersetzen -->
+
+    <nav class="nav__links" id="navLinks" aria-label="Hauptnavigation">
+      <a href="#ueber-mich">Über mich</a>
+      <a href="#gemeinsame-zeit">Gemeinsame Zeit</a>
+      <a href="#grundsaetze">Grundsätze</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#buchungszeiten">Buchungszeiten</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+
+    <div style="display:flex; align-items:center; gap:0.6rem;">
+      <button class="theme-toggle" id="themeToggle" aria-label="Hell/Dunkel umschalten" title="Hell/Dunkel">
+        <svg class="sun"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4 6.5 6.5 0 1020 14.5z"/></svg>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="Menü öffnen" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================ ANKOMMEN (HERO) ============================ -->
+<section class="hero" id="ankommen">
+  <div class="wrap hero__grid">
+    <div class="hero__claim reveal">
+      <span class="eyebrow">Nähe &amp; Normalität · Wien</span>
+      <h1>Zeit, in der du einfach <span>ankommen</span> darfst.</h1>
+      <p class="lead">Begleitet zu werden wie von einer vertrauten Freundin — ruhig, zärtlich, ganz ohne Druck. Ich nehme mir Zeit für dich.</p>
+      <div class="hero__cta">
+        <a href="#kontakt" class="btn btn--primary">Unverbindlich schreiben</a>
+        <a href="#ueber-mich" class="btn btn--ghost">Mich kennenlernen</a>
+      </div>
+      <div class="disclaimer">
+        <span class="dot">18+</span>
+        Diskret &amp; respektvoll · nur für Erwachsene
+      </div>
+    </div>
+
+    <div class="hero__photo reveal">
+      <!-- PLATZHALTER FOTO: ersetze das <div class="ph"> durch
+           <img src="bilder/hero.jpg" alt="Kerstin" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"> -->
+      <div class="ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="9" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Platzhalter · warmes Foto<small>bilder/hero.jpg</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ÜBER MICH ============================ -->
+<section id="ueber-mich">
+  <div class="wrap about__grid">
+    <div class="hero__photo about__photo reveal">
+      <div class="ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="9" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Platzhalter · Portrait<small>bilder/ueber-mich.jpg</small></span>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Über mich</span>
+      <h2>Ich bin Kerstin — und ich höre wirklich zu.</h2>
+      <p>Mir geht es nicht um große Worte. Mir geht es um echte Momente: ein warmes Willkommen, ein ehrliches Gespräch, das Gefühl, angenommen zu sein, so wie du bist. Bei mir darfst du den Alltag vor der Tür lassen.</p>
+      <p>Ich mag es ruhig und unkompliziert — eine Tasse Tee, ein gutes Gespräch, ein bisschen Nähe. Kein Getue, keine Rolle. Einfach zwei Menschen, die sich Zeit füreinander nehmen.</p>
+      <p style="color:var(--text-muted)"><em>Platzhalter: Hier kommt dein persönlicher Text (Herkunft, was dir wichtig ist, wie du bist).</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ GEMEINSAME ZEIT (GFE) ============================ -->
+<section id="gemeinsame-zeit">
+  <div class="wrap">
+    <div class="reveal" style="max-width:52ch">
+      <span class="eyebrow">Gemeinsame Zeit</span>
+      <h2>Was unsere Zeit besonders macht.</h2>
+      <p class="lead">Girlfriend Experience heißt für mich: echte Verbindung statt Show. Vertraut, warm und auf Augenhöhe — so, wie es sich richtig anfühlt.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 00-7.1 0L12 7.3l-1.7-1.7a5 5 0 10-7.1 7.1L12 21.5l8.8-8.8a5 5 0 000-7.1z"/></svg></div>
+        <h3>Nähe</h3>
+        <p>Ankommen, durchatmen, gehalten sein. Eine Umarmung, die es ehrlich meint.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.4 8.4 0 01-3.8-.9L3 20l1-4.2A8.4 8.4 0 1121 11.5z"/></svg></div>
+        <h3>Gespräch</h3>
+        <p>Zuhören ohne zu werten. Reden oder schweigen — beides ist völlig in Ordnung.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.2-8.5C1 9 2.6 5.5 6 5.5c2 0 3.2 1.2 4 2.3.8-1.1 2-2.3 4-2.3 3.4 0 5 3.5 3.2 7C19 16.6 12 21 12 21z"/></svg></div>
+        <h3>Zärtlichkeit</h3>
+        <p>Sanft, langsam, aufmerksam. Ich spüre, was dir guttut — und richte mich danach.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.5L19 8.2l-3.5 3.4.8 4.9L12 14.2 7.7 16.5l.8-4.9L5 8.2l4.8-.7z"/></svg></div>
+        <h3>Geborgenheit</h3>
+        <p>Ein geschützter Raum, in dem du ganz du sein darfst — ohne Erwartungen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ GRUNDSÄTZE ============================ -->
+<section class="principles" id="grundsaetze">
+  <div class="wrap">
+    <div class="reveal" style="max-width:52ch">
+      <span class="eyebrow">Grundsätze</span>
+      <h2>Worauf du dich verlassen kannst.</h2>
+      <p class="lead">Vertrauen entsteht durch Klarheit. Das hier ist mir wichtig — immer.</p>
+    </div>
+    <div class="principles__grid">
+      <div class="principle reveal">
+        <div class="principle__num">01</div>
+        <div><h3>Diskretion</h3><p>Was zwischen uns geschieht, bleibt bei uns. Deine Privatsphäre ist selbstverständlich.</p></div>
+      </div>
+      <div class="principle reveal">
+        <div class="principle__num">02</div>
+        <div><h3>Respekt</h3><p>Auf Augenhöhe, achtsam, ohne Bewertung. Deine Grenzen sind meine Grenzen.</p></div>
+      </div>
+      <div class="principle reveal">
+        <div class="principle__num">03</div>
+        <div><h3>Vertrauen</h3><p>Ehrlich und verlässlich. Ich verspreche nichts, was ich nicht halte.</p></div>
+      </div>
+      <div class="principle reveal">
+        <div class="principle__num">04</div>
+        <div><h3>Hygiene</h3><p>Ein sauberer, gepflegter Rahmen ist für mich selbstverständlich — für dein gutes Gefühl.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ GALERIE ============================ -->
+<section id="galerie">
+  <div class="wrap">
+    <div class="reveal" style="max-width:52ch">
+      <span class="eyebrow">Galerie</span>
+      <h2>Ein paar ruhige Momente.</h2>
+      <p class="lead">Echte, warme Eindrücke — kein Hochglanz. Ein Gefühl davon, wie es bei mir ist.</p>
+    </div>
+    <div class="gallery">
+      <!-- PLATZHALTER GALERIE: <img> src auf echte Fotos setzen -->
+      <div class="gallery__item reveal">
+        <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="9" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg><span>bilder/1.jpg</span></div>
+      </div>
+      <div class="gallery__item reveal">
+        <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="9" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg><span>bilder/2.jpg</span></div>
+      </div>
+      <div class="gallery__item reveal">
+        <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="9" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg><span>bilder/3.jpg</span></div>
+      </div>
+    </div>
+    <p class="gallery__note">Alle Fotos werden diskret und geschmackvoll gewählt. <em>(Platzhalter — hier kommen echte Bilder.)</em></p>
+  </div>
+</section>
+
+<!-- ============================ BUCHUNGSZEITEN ============================ -->
+<section class="hours" id="buchungszeiten">
+  <div class="wrap">
+    <div class="reveal" style="max-width:52ch">
+      <span class="eyebrow">Buchungszeiten</span>
+      <h2>Wann wir uns Zeit nehmen können.</h2>
+      <p class="lead">Am schönsten ist es mit etwas Vorlauf — so kann ich ganz für dich da sein.</p>
+    </div>
+    <div class="hours__grid reveal">
+      <div class="hours__row"><span>Montag – Freitag</span><span>10:00 – 20:00</span></div>
+      <div class="hours__row"><span>Samstag</span><span>12:00 – 18:00</span></div>
+      <div class="hours__row"><span>Sonntag</span><span>nach Absprache</span></div>
+      <div class="hours__row"><span>Termin</span><span>gerne vorab</span></div>
+    </div>
+    <div class="hours__note reveal">
+      <strong>Platzhalter:</strong> Bitte echte Zeiten &amp; ggf. Preise/Dauer eintragen. Termine bevorzugt nach vorheriger Absprache — bitte kurz melden.
+    </div>
+  </div>
+</section>
+
+<!-- ============================ KONTAKT ============================ -->
+<section id="kontakt">
+  <div class="wrap">
+    <div class="contact__card reveal">
+      <span class="eyebrow">Kontakt</span>
+      <h2>Schreib mir — ganz in Ruhe.</h2>
+      <p class="lead" style="margin-inline:auto; max-width:40ch">Ein kurzer, freundlicher Gruß genügt. Ich melde mich diskret zurück.</p>
+      <div class="contact__methods">
+        <!-- PLATZHALTER: echte Nummer / Messenger eintragen -->
+        <a href="tel:+430000000000" class="btn btn--primary">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.6a2 2 0 01-.5 2.1L8.1 9.5a16 16 0 006 6l1.1-1.1a2 2 0 012.1-.5c.8.3 1.7.5 2.6.6a2 2 0 011.7 2z"/></svg>
+          Anrufen
+        </a>
+        <a href="https://wa.me/430000000000" class="btn btn--ghost" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.4 8.4 0 01-3.8-.9L3 20l1-4.2A8.4 8.4 0 1121 11.5z"/></svg>
+          Messenger
+        </a>
+      </div>
+      <p class="contact__hint">Telefon &amp; Messenger sind Platzhalter — bitte durch echte Kontaktdaten ersetzen.<br>Nur für Erwachsene (18+). Bitte respektvoll und diskret.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div>© <span id="year">2026</span> Kerstin · Wien — mit Ruhe gemacht.</div>
+    <nav class="footer__legal" aria-label="Rechtliches">
+      <a href="#kontakt">Kontakt</a>
+      <a href="#impressum">Impressum</a>
+      <a href="#datenschutz">Datenschutz</a>
+    </nav>
+  </div>
+  <!-- PLATZHALTER: Impressum & Datenschutz sind in Österreich Pflicht — bitte ergänzen. -->
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* — Theme: folgt dem System, manueller Umschalter überschreibt & merkt sich — */
+  var root = document.documentElement;
+  var toggle = document.getElementById("themeToggle");
+  try {
+    var saved = localStorage.getItem("kerstin-theme");
+    if (saved) root.setAttribute("data-theme", saved);
+  } catch (e) {}
+
+  function currentIsDark() {
+    var t = root.getAttribute("data-theme");
+    if (t) return t === "dark";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  toggle.addEventListener("click", function () {
+    var next = currentIsDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("kerstin-theme", next); } catch (e) {}
+    var meta = document.querySelector('meta[name="theme-color"]');
+  });
+
+  /* — Mobile-Menü — */
+  var burger = document.getElementById("burger");
+  var links = document.getElementById("navLinks");
+  function closeMenu() {
+    links.classList.remove("open"); burger.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
+  }
+  burger.addEventListener("click", function () {
+    var open = links.classList.toggle("open");
+    burger.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  links.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", closeMenu); });
+
+  /* — Nav-Schatten beim Scrollen — */
+  var nav = document.getElementById("nav");
+  function onScroll() { nav.classList.toggle("scrolled", window.scrollY > 8); }
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* — Sanftes Einblenden — */
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("is-visible"); });
+  }
+
+  /* — Jahr im Footer — */
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
