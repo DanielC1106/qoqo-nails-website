@@ -354,6 +354,60 @@ html:not([data-theme="light"]) .theme-toggle .sun { display: block; }
   background: var(--accent-soft); color: var(--text);
   border-radius: var(--radius); font-size: 0.95rem;
 }
+.hours__note code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86em; background: var(--bg); padding: 0.1em 0.45em;
+  border-radius: 6px; border: 1px solid var(--border); color: var(--text);
+}
+
+/* — Verfügbarkeits-Kalender — */
+.cal {
+  max-width: 640px; margin-top: 2.5rem;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: 0 24px 50px -36px var(--shadow);
+}
+.cal__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.cal__title { font-family: var(--font-head); font-size: 1.35rem; }
+.cal__nav { display: flex; gap: 0.5rem; }
+.cal__btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  cursor: pointer; display: grid; place-items: center;
+  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease), opacity 0.3s var(--ease);
+}
+.cal__btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+.cal__btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.cal__btn svg { width: 18px; height: 18px; }
+.cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; }
+.cal__dow { text-align: center; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); padding-bottom: 0.5rem; }
+.cal__day {
+  position: relative; aspect-ratio: 1 / 1; min-height: 40px;
+  border: 1px solid transparent; border-radius: 14px; background: transparent;
+  color: var(--text-muted); font: inherit; font-size: 0.95rem;
+  display: grid; place-items: center; cursor: default;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.cal__day--muted { color: color-mix(in srgb, var(--text-muted) 42%, transparent); }
+.cal__day--today { border-color: var(--accent); }
+.cal__day--avail { background: var(--accent-soft); color: var(--accent); font-weight: 600; cursor: pointer; }
+.cal__day--avail:hover { transform: translateY(-2px); }
+.cal__day--avail.is-selected { background: var(--accent); color: #FFF9F5; }
+.cal__day--avail::after {
+  content: ""; position: absolute; bottom: 6px;
+  width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.65;
+}
+.cal__legend { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-top: 1.25rem; font-size: 0.82rem; color: var(--text-muted); }
+.cal__legend span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.cal__swatch { width: 14px; height: 14px; border-radius: 5px; background: var(--accent-soft); border: 1px solid var(--accent); }
+.cal__swatch--today { background: transparent; }
+.cal__detail {
+  margin-top: 1.25rem; padding: 1rem 1.25rem; min-height: 3rem;
+  border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border);
+  font-size: 0.95rem; color: var(--text-muted);
+}
+.cal__detail strong { color: var(--accent); }
+.cal__detail .btn { margin-top: 0.85rem; }
 
 /* ============================================================
    KONTAKT
@@ -604,16 +658,34 @@ html:not([data-theme="light"]) .theme-toggle .sun { display: block; }
     <div class="reveal" style="max-width:52ch">
       <span class="eyebrow">Buchungszeiten</span>
       <h2>Wann wir uns Zeit nehmen können.</h2>
-      <p class="lead">Am schönsten ist es mit etwas Vorlauf — so kann ich ganz für dich da sein.</p>
+      <p class="lead">Die hervorgehobenen Tage sind frei. Tipp einen an — und melde dich ganz in Ruhe bei mir.</p>
     </div>
-    <div class="hours__grid reveal">
-      <div class="hours__row"><span>Montag – Freitag</span><span>10:00 – 20:00</span></div>
-      <div class="hours__row"><span>Samstag</span><span>12:00 – 18:00</span></div>
-      <div class="hours__row"><span>Sonntag</span><span>nach Absprache</span></div>
-      <div class="hours__row"><span>Termin</span><span>gerne vorab</span></div>
+    <!-- Verfügbarkeits-Kalender: freie Tage sind hervorgehoben & antippbar -->
+    <div class="cal reveal" id="cal">
+      <div class="cal__head">
+        <div class="cal__title" id="calTitle">—</div>
+        <div class="cal__nav">
+          <button class="cal__btn" id="calPrev" type="button" aria-label="Voriger Monat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="cal__btn" id="calNext" type="button" aria-label="Nächster Monat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="cal__grid" id="calGrid" role="grid" aria-label="Verfügbarkeit"></div>
+      <div class="cal__legend">
+        <span><span class="cal__swatch"></span> frei &amp; buchbar</span>
+        <span><span class="cal__swatch cal__swatch--today"></span> heute</span>
+      </div>
+      <div class="cal__detail" id="calDetail">Tippe einen hervorgehobenen Tag an, um Details zu sehen.</div>
     </div>
+
     <div class="hours__note reveal">
-      <strong>Platzhalter:</strong> Bitte echte Zeiten &amp; ggf. Preise/Dauer eintragen. Termine bevorzugt nach vorheriger Absprache — bitte kurz melden.
+      <strong>So pflegt Kerstin den Kalender:</strong> in <code>index.html</code> im Block
+      <em>„VERFÜGBARKEIT — HIER FREIE TERMINE EINTRAGEN"</em> einfach Datum + kurze Notiz ergänzen,
+      z.&nbsp;B. <code>"2026-08-20": "ab 15:00"</code>. Der Kalender aktualisiert sich automatisch.
+      <em>(Preise/Dauer bei Bedarf hier ergänzen.)</em>
     </div>
   </div>
 </section>
@@ -711,6 +783,96 @@ html:not([data-theme="light"]) .theme-toggle .sun { display: block; }
     reveals.forEach(function (el) { io.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add("is-visible"); });
+  }
+
+  /* ==========================================================
+     VERFÜGBARKEIT — HIER FREIE TERMINE EINTRAGEN
+     ----------------------------------------------------------
+     Kerstin trägt hier ihre freien Tage ein. Format:
+        "JJJJ-MM-TT": "kurze Notiz"
+     Die Notiz ist optional (z. B. Uhrzeit) — leer lassen mit "".
+     Vergangene Tage werden automatisch ausgegraut.
+     Beispiele unten dürfen ersetzt/gelöscht werden.
+     ========================================================== */
+  var VERFUEGBARKEIT = {
+    "2026-08-12": "ab 14:00",
+    "2026-08-14": "vormittags",
+    "2026-08-15": "ab 16:00",
+    "2026-08-20": "ganztags",
+    "2026-08-22": "nach Absprache",
+    "2026-08-27": "ab 15:00",
+    "2026-09-02": "vormittags",
+    "2026-09-05": "ab 14:00"
+  };
+
+  /* — Kalender-Rendering — */
+  var MONATE = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+  var WOCHENTAGE = ["Mo","Di","Mi","Do","Fr","Sa","So"];
+  var calEl = document.getElementById("cal");
+  if (calEl) {
+    var titleEl  = document.getElementById("calTitle");
+    var gridEl   = document.getElementById("calGrid");
+    var prevBtn  = document.getElementById("calPrev");
+    var nextBtn  = document.getElementById("calNext");
+    var detailEl = document.getElementById("calDetail");
+
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var viewY = today.getFullYear(), viewM = today.getMonth();
+
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function keyOf(y, m, d) { return y + "-" + pad(m + 1) + "-" + pad(d); }
+
+    function render() {
+      titleEl.textContent = MONATE[viewM] + " " + viewY;
+      var html = "";
+      WOCHENTAGE.forEach(function (w) { html += '<div class="cal__dow">' + w + '</div>'; });
+
+      var startOffset = (new Date(viewY, viewM, 1).getDay() + 6) % 7; /* Mo = 0 */
+      var daysInMonth = new Date(viewY, viewM + 1, 0).getDate();
+      for (var i = 0; i < startOffset; i++) { html += '<div class="cal__day cal__day--muted" aria-hidden="true"></div>'; }
+
+      for (var d = 1; d <= daysInMonth; d++) {
+        var k = keyOf(viewY, viewM, d);
+        var cell = new Date(viewY, viewM, d); cell.setHours(0, 0, 0, 0);
+        var isPast = cell < today;
+        var isToday = cell.getTime() === today.getTime();
+        var note = VERFUEGBARKEIT[k];
+        var hasAvail = (note !== undefined) && !isPast;
+        var cls = "cal__day";
+        if (isToday) cls += " cal__day--today";
+        if (hasAvail) cls += " cal__day--avail";
+        else if (isPast) cls += " cal__day--muted";
+
+        if (hasAvail) {
+          var lbl = "Verfügbar am " + d + ". " + MONATE[viewM] + (note ? ", " + note : "");
+          html += '<button type="button" class="' + cls + '" data-key="' + k + '" data-note="' +
+                  String(note).replace(/"/g, "&quot;") + '" aria-label="' + lbl + '">' + d + '</button>';
+        } else {
+          html += '<div class="' + cls + '">' + d + '</div>';
+        }
+      }
+      gridEl.innerHTML = html;
+
+      var atCurrent = (viewY < today.getFullYear()) ||
+                      (viewY === today.getFullYear() && viewM <= today.getMonth());
+      prevBtn.disabled = atCurrent;
+
+      gridEl.querySelectorAll(".cal__day--avail").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          gridEl.querySelectorAll(".is-selected").forEach(function (e) { e.classList.remove("is-selected"); });
+          btn.classList.add("is-selected");
+          var n = btn.getAttribute("data-note");
+          var parts = btn.getAttribute("data-key").split("-");
+          var human = parseInt(parts[2], 10) + ". " + MONATE[parseInt(parts[1], 10) - 1] + " " + parts[0];
+          detailEl.innerHTML = '<strong>' + human + '</strong>' + (n ? ' · ' + n : '') +
+                               '<br>Diese Zeit ist frei. <a class="btn btn--primary" href="#kontakt">Termin anfragen</a>';
+        });
+      });
+    }
+
+    prevBtn.addEventListener("click", function () { if (viewM === 0) { viewM = 11; viewY--; } else { viewM--; } render(); });
+    nextBtn.addEventListener("click", function () { if (viewM === 11) { viewM = 0; viewY++; } else { viewM++; } render(); });
+    render();
   }
 
   /* — Jahr im Footer — */
