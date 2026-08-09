@@ -409,6 +409,35 @@ html:not([data-theme="light"]) .theme-toggle .sun { display: block; }
 .cal__detail strong { color: var(--accent); }
 .cal__detail .btn { margin-top: 0.85rem; }
 
+/* Cal.com-Buchung: Embed + Einrichtungs-Karte */
+.cal__embed { width: 100%; border-radius: var(--radius); overflow: hidden; }
+.cal__embed:not(:empty) { min-height: 580px; }
+.cal__setup { text-align: center; padding: 0.5rem 0.25rem; }
+.cal__setup-icon {
+  width: 58px; height: 58px; margin: 0 auto 1.1rem; border-radius: 18px;
+  display: grid; place-items: center; background: var(--accent-soft); color: var(--accent);
+}
+.cal__setup-icon svg { width: 28px; height: 28px; }
+.cal__setup h3 { margin-bottom: 0.5rem; }
+.cal__setup p { color: var(--text-muted); max-width: 54ch; margin-inline: auto; }
+.cal__setup-how { font-size: 0.9rem; margin-top: 1.1rem; }
+.cal__setup a { color: var(--accent); }
+.cal__setup code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em;
+  background: var(--bg); padding: 0.1em 0.45em; border-radius: 6px; border: 1px solid var(--border); color: var(--text);
+}
+
+/* Adresse & Anfahrt */
+.anfahrt {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1.25rem; margin-top: 1.75rem; max-width: 640px;
+  padding: 1.4rem 1.6rem; background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.anfahrt__text { min-width: 0; }
+.anfahrt__text .eyebrow { margin-bottom: 0.35rem; }
+.anfahrt__text #adresse { font-family: var(--font-head); font-size: 1.2rem; color: var(--text); margin: 0 0 0.2rem; }
+
 /* ============================================================
    KONTAKT
    ============================================================ */
@@ -658,34 +687,46 @@ html:not([data-theme="light"]) .theme-toggle .sun { display: block; }
     <div class="reveal" style="max-width:52ch">
       <span class="eyebrow">Buchungszeiten</span>
       <h2>Wann wir uns Zeit nehmen können.</h2>
-      <p class="lead">Die hervorgehobenen Tage sind frei. Tipp einen an — und melde dich ganz in Ruhe bei mir.</p>
+      <p class="lead">Wähle unten in Ruhe einen freien Termin — die Buchung landet direkt bei mir.</p>
     </div>
-    <!-- Verfügbarkeits-Kalender: freie Tage sind hervorgehoben & antippbar -->
-    <div class="cal reveal" id="cal">
-      <div class="cal__head">
-        <div class="cal__title" id="calTitle">—</div>
-        <div class="cal__nav">
-          <button class="cal__btn" id="calPrev" type="button" aria-label="Voriger Monat">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-          </button>
-          <button class="cal__btn" id="calNext" type="button" aria-label="Nächster Monat">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-          </button>
+
+    <!-- Buchung: Gast bucht direkt (Cal.com) → synchronisiert auf Kerstins Handy -->
+    <div class="cal reveal" id="calBook">
+      <!-- Hier rendert der Cal.com-Buchungskalender, sobald CAL_LINK gesetzt ist -->
+      <div id="cal-embed" class="cal__embed" aria-live="polite"></div>
+
+      <!-- Einrichtungs-Karte: sichtbar, solange Cal.com noch nicht verbunden ist -->
+      <div class="cal__setup" id="calSetup">
+        <div class="cal__setup-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/><path d="M8.5 14l2 2 4-4"/></svg>
         </div>
+        <h3>Online-Buchung wird hier eingebettet</h3>
+        <p>Sobald Kerstins <strong>Cal.com</strong>-Terminplan verbunden ist, buchen Gäste hier direkt einen Termin — die Buchung landet <strong>automatisch auf Kerstins Handy</strong> (Cal.com-App&nbsp;/&nbsp;Kalender), inklusive <strong>Adresse</strong>, <strong>Google&nbsp;Maps</strong> und <strong>Fahrzeit</strong>.</p>
+        <p class="cal__setup-how"><strong>Einmalig einrichten:</strong> auf <a href="https://cal.com" target="_blank" rel="noopener">cal.com</a> kostenlos registrieren → Event-Typ „Gemeinsame Zeit" anlegen → Handy-App/Kalender verbinden → Adresse als Ort eintragen. Danach in <code>index.html</code> oben im Script bei <code>CAL_LINK</code> den eigenen Link setzen, z.&nbsp;B. <code>"kerstin/gemeinsame-zeit"</code>.</p>
       </div>
-      <div class="cal__grid" id="calGrid" role="grid" aria-label="Verfügbarkeit"></div>
-      <div class="cal__legend">
-        <span><span class="cal__swatch"></span> frei &amp; buchbar</span>
-        <span><span class="cal__swatch cal__swatch--today"></span> heute</span>
+    </div>
+
+    <!-- Adresse & Anfahrt: Google Maps Route + Fahrzeit -->
+    <div class="anfahrt reveal" id="anfahrt">
+      <div class="anfahrt__text">
+        <span class="eyebrow">Adresse &amp; Anfahrt</span>
+        <p id="adresse">[Straße&nbsp;Hausnr. · 1010&nbsp;Wien]</p>
+        <p style="color:var(--text-muted); font-size:0.88rem; margin:0">Platzhalter — bitte echte Adresse eintragen. Google Maps zeigt Route &amp; Fahrzeit.</p>
       </div>
-      <div class="cal__detail" id="calDetail">Tippe einen hervorgehobenen Tag an, um Details zu sehen.</div>
+      <!-- PLATZHALTER: „destination" auf echte Adresse setzen -->
+      <a class="btn btn--primary" id="mapsBtn"
+         href="https://www.google.com/maps/dir/?api=1&amp;destination=Stephansplatz+1010+Wien"
+         target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Route in Google Maps
+      </a>
     </div>
 
     <div class="hours__note reveal">
-      <strong>So pflegt Kerstin den Kalender:</strong> in <code>index.html</code> im Block
-      <em>„VERFÜGBARKEIT — HIER FREIE TERMINE EINTRAGEN"</em> einfach Datum + kurze Notiz ergänzen,
-      z.&nbsp;B. <code>"2026-08-20": "ab 15:00"</code>. Der Kalender aktualisiert sich automatisch.
-      <em>(Preise/Dauer bei Bedarf hier ergänzen.)</em>
+      <strong>So läuft die Buchung:</strong> Gast wählt oben einen freien Termin → Cal.com trägt ihn
+      <em>automatisch</em> in Kerstins Handy-Kalender/App ein, mit Adresse → <strong>Google Maps</strong>
+      zeigt Route &amp; <strong>Fahrzeit</strong>. Ihre Verfügbarkeit pflegt Kerstin bequem in der
+      <strong>Cal.com-App</strong> — auch unterwegs. <em>(Preise/Dauer bei Bedarf hier ergänzen.)</em>
     </div>
   </div>
 </section>
@@ -786,94 +827,52 @@ html:not([data-theme="light"]) .theme-toggle .sun { display: block; }
   }
 
   /* ==========================================================
-     VERFÜGBARKEIT — HIER FREIE TERMINE EINTRAGEN
+     BUCHUNG — CAL.COM VERBINDEN
      ----------------------------------------------------------
-     Kerstin trägt hier ihre freien Tage ein. Format:
-        "JJJJ-MM-TT": "kurze Notiz"
-     Die Notiz ist optional (z. B. Uhrzeit) — leer lassen mit "".
-     Vergangene Tage werden automatisch ausgegraut.
-     Beispiele unten dürfen ersetzt/gelöscht werden.
+     Sobald Kerstins Cal.com-Terminplan steht, hier den Link
+     eintragen — Format: "nutzername/event-typ"
+     (ohne "https://cal.com/" davor).
+     Beispiel:  var CAL_LINK = "kerstin/gemeinsame-zeit";
+     Leer lassen ("") → auf der Seite erscheint die
+     Einrichtungs-Karte statt eines Buchungskalenders.
+     Die Buchungen synchronisieren automatisch in Kerstins
+     Cal.com-App am Handy (mit Adresse → Google Maps + Fahrzeit).
      ========================================================== */
-  var VERFUEGBARKEIT = {
-    "2026-08-12": "ab 14:00",
-    "2026-08-14": "vormittags",
-    "2026-08-15": "ab 16:00",
-    "2026-08-20": "ganztags",
-    "2026-08-22": "nach Absprache",
-    "2026-08-27": "ab 15:00",
-    "2026-09-02": "vormittags",
-    "2026-09-05": "ab 14:00"
-  };
+  var CAL_LINK = "";                 /* <-- HIER eintragen, z. B. "kerstin/gemeinsame-zeit" */
+  var CAL_BRANDCOLOR = "#C58B77";    /* Akzentfarbe des Buchungskalenders (an Palette anpassbar) */
 
-  /* — Kalender-Rendering — */
-  var MONATE = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
-  var WOCHENTAGE = ["Mo","Di","Mi","Do","Fr","Sa","So"];
-  var calEl = document.getElementById("cal");
-  if (calEl) {
-    var titleEl  = document.getElementById("calTitle");
-    var gridEl   = document.getElementById("calGrid");
-    var prevBtn  = document.getElementById("calPrev");
-    var nextBtn  = document.getElementById("calNext");
-    var detailEl = document.getElementById("calDetail");
+  (function initCalBooking() {
+    var embed = document.getElementById("cal-embed");
+    var setup = document.getElementById("calSetup");
+    if (!embed) return;
+    if (!CAL_LINK) return;           /* nicht konfiguriert → Einrichtungs-Karte bleibt sichtbar */
+    if (setup) setup.style.display = "none";
 
-    var today = new Date(); today.setHours(0, 0, 0, 0);
-    var viewY = today.getFullYear(), viewM = today.getMonth();
+    /* Offizieller Cal.com Embed-Loader */
+    (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else { p(cal, ar); } return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
 
-    function pad(n) { return (n < 10 ? "0" : "") + n; }
-    function keyOf(y, m, d) { return y + "-" + pad(m + 1) + "-" + pad(d); }
+    var isDark = (function () {
+      var t = document.documentElement.getAttribute("data-theme");
+      if (t) return t === "dark";
+      return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    })();
 
-    function render() {
-      titleEl.textContent = MONATE[viewM] + " " + viewY;
-      var html = "";
-      WOCHENTAGE.forEach(function (w) { html += '<div class="cal__dow">' + w + '</div>'; });
-
-      var startOffset = (new Date(viewY, viewM, 1).getDay() + 6) % 7; /* Mo = 0 */
-      var daysInMonth = new Date(viewY, viewM + 1, 0).getDate();
-      for (var i = 0; i < startOffset; i++) { html += '<div class="cal__day cal__day--muted" aria-hidden="true"></div>'; }
-
-      for (var d = 1; d <= daysInMonth; d++) {
-        var k = keyOf(viewY, viewM, d);
-        var cell = new Date(viewY, viewM, d); cell.setHours(0, 0, 0, 0);
-        var isPast = cell < today;
-        var isToday = cell.getTime() === today.getTime();
-        var note = VERFUEGBARKEIT[k];
-        var hasAvail = (note !== undefined) && !isPast;
-        var cls = "cal__day";
-        if (isToday) cls += " cal__day--today";
-        if (hasAvail) cls += " cal__day--avail";
-        else if (isPast) cls += " cal__day--muted";
-
-        if (hasAvail) {
-          var lbl = "Verfügbar am " + d + ". " + MONATE[viewM] + (note ? ", " + note : "");
-          html += '<button type="button" class="' + cls + '" data-key="' + k + '" data-note="' +
-                  String(note).replace(/"/g, "&quot;") + '" aria-label="' + lbl + '">' + d + '</button>';
-        } else {
-          html += '<div class="' + cls + '">' + d + '</div>';
-        }
+    Cal("init", "kerstin", { origin: "https://cal.com" });
+    Cal.ns.kerstin("inline", {
+      elementOrSelector: "#cal-embed",
+      config: { layout: "month_view" },
+      calLink: CAL_LINK
+    });
+    Cal.ns.kerstin("ui", {
+      hideEventTypeDetails: false,
+      layout: "month_view",
+      theme: isDark ? "dark" : "light",
+      cssVarsPerTheme: {
+        light: { "cal-brand": CAL_BRANDCOLOR },
+        dark:  { "cal-brand": CAL_BRANDCOLOR }
       }
-      gridEl.innerHTML = html;
-
-      var atCurrent = (viewY < today.getFullYear()) ||
-                      (viewY === today.getFullYear() && viewM <= today.getMonth());
-      prevBtn.disabled = atCurrent;
-
-      gridEl.querySelectorAll(".cal__day--avail").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          gridEl.querySelectorAll(".is-selected").forEach(function (e) { e.classList.remove("is-selected"); });
-          btn.classList.add("is-selected");
-          var n = btn.getAttribute("data-note");
-          var parts = btn.getAttribute("data-key").split("-");
-          var human = parseInt(parts[2], 10) + ". " + MONATE[parseInt(parts[1], 10) - 1] + " " + parts[0];
-          detailEl.innerHTML = '<strong>' + human + '</strong>' + (n ? ' · ' + n : '') +
-                               '<br>Diese Zeit ist frei. <a class="btn btn--primary" href="#kontakt">Termin anfragen</a>';
-        });
-      });
-    }
-
-    prevBtn.addEventListener("click", function () { if (viewM === 0) { viewM = 11; viewY--; } else { viewM--; } render(); });
-    nextBtn.addEventListener("click", function () { if (viewM === 11) { viewM = 0; viewY++; } else { viewM++; } render(); });
-    render();
-  }
+    });
+  })();
 
   /* — Jahr im Footer — */
   document.getElementById("year").textContent = new Date().getFullYear();
