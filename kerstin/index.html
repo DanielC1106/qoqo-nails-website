@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kerstin Wien · Begleitung &amp; Massage</title>
+<meta name="description" content="Kerstin — diskrete, einfühlsame Begleitung & Massage in Wien. Niveau und Stil, ganz in deiner Nähe." />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#E4F5F0" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#10292B" media="(prefers-color-scheme: dark)" />
+
+<style>
+/* ============================================================
+   FARBEN — AUS KERSTINS ECHTER SEITE ÜBERNOMMEN
+   ------------------------------------------------------------
+   Palette per Pipette aus den Screenshots ihrer Seite.
+   Für pixelgenaue Werte kann die Datei Stylesheet.css von
+   kerstinbestmasseurin.net hier eingesetzt werden.
+   Ihre Identität: Mint-Hintergrund + kräftiges Blau + Mintgrün.
+   ============================================================ */
+:root {
+  /* — LIGHT (ihre echten Farben) — */
+  --bg:            #E4F5F0;  /* Hintergrund: Mint-Eis                 */
+  --surface:       #F2FBF9;  /* Karten: fast weißes Mint             */
+  --surface-2:     #D2ECE6;  /* Bänder/Flächen: Mint                 */
+  --text:          #2222C8;  /* Text & Überschriften: Royalblau      */
+  --text-muted:    #5866AD;  /* gedämpftes Blau                      */
+  --accent:        #1E1EE6;  /* Akzent: kräftiges Blau (Links/Buttons) */
+  --accent-soft:   #DCE0FB;  /* Akzent hell (blasse Blau-Fläche)     */
+  --accent-2:      #8FE3BE;  /* Mintgrün aus ihrem Logo              */
+  --accent-2-soft: #CFEEE4;  /* Mintgrün hell                        */
+  --border:        #BFE3DB;  /* Ränder: Mint                         */
+  --on-accent:     #FFFFFF;  /* Text auf Blau                        */
+  --shadow:        rgba(30, 40, 120, 0.14);
+
+  /* Typografie — kursive Serif wie auf ihrer Seite, plus ruhige Sans zum Lesen */
+  --font-head: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --radius:      22px;
+  --radius-lg:   34px;
+  --maxw:        1080px;
+  --ease:        cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* — DARK (kühl abgeleitet, nie Schwarz) — */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:            #10292B;
+    --surface:       #17383A;
+    --surface-2:     #1E4143;
+    --text:          #E7F6F0;
+    --text-muted:    #9DC2BB;
+    --accent:        #8FA6FF;
+    --accent-soft:   #243B57;
+    --accent-2:      #8FE3BE;
+    --accent-2-soft: #22403C;
+    --border:        #285052;
+    --on-accent:     #10292B;
+    --shadow:        rgba(0, 0, 0, 0.34);
+  }
+}
+:root[data-theme="dark"] {
+  --bg:            #10292B;
+  --surface:       #17383A;
+  --surface-2:     #1E4143;
+  --text:          #E7F6F0;
+  --text-muted:    #9DC2BB;
+  --accent:        #8FA6FF;
+  --accent-soft:   #243B57;
+  --accent-2:      #8FE3BE;
+  --accent-2-soft: #22403C;
+  --border:        #285052;
+  --on-accent:     #10292B;
+  --shadow:        rgba(0, 0, 0, 0.34);
+}
+
+/* ============================================================ BASIS ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.075rem);
+  line-height: 1.7; letter-spacing: 0.1px;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.6s var(--ease), color 0.6s var(--ease);
+  overflow-x: hidden;
+}
+/* Große Überschriften: elegante Serif, aufrecht (Kursiv nur als Akzent) */
+h1, h2 { font-family: var(--font-head); font-weight: 400; font-style: normal; line-height: 1.14; letter-spacing: -0.015em; margin: 0 0 0.5em; }
+h1 { font-size: clamp(2.3rem, 1.5rem + 3.4vw, 4rem); }
+h2 { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.6rem); }
+/* Feld-/Kartentitel: Sans mit echtem Gewicht — nicht mehr dünn */
+h3 { font-family: var(--font-body); font-weight: 600; font-style: normal; letter-spacing: -0.01em; line-height: 1.3; margin: 0 0 0.5em; }
+/* Kursiv-Akzent für hervorgehobene Wörter in Überschriften */
+.i-accent, h1 em, h2 em { font-style: italic; font-weight: 400; }
+p { margin: 0 0 1.1em; }
+a { color: inherit; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em;
+  background: var(--surface); padding: 0.1em 0.45em; border-radius: 6px; border: 1px solid var(--border); color: var(--text);
+}
+.wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+section { padding-block: clamp(3.5rem, 8vw, 7rem); }
+.eyebrow {
+  display: inline-block; font-family: var(--font-head); font-style: italic;
+  font-size: 0.95rem; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 0.9rem;
+}
+.lead { font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem); color: var(--text-muted); }
+
+/* ============================================================ NAV ============================================================ */
+.nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border-bottom: 1px solid transparent; transition: border-color 0.4s var(--ease), background 0.4s var(--ease); }
+.nav.scrolled { border-bottom-color: var(--border); }
+.nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.9rem; }
+.brand { font-family: var(--font-head); font-style: italic; font-size: 1.4rem; letter-spacing: 0.3px;
+  text-decoration: none; color: var(--text); display: inline-flex; align-items: center; gap: 0.55rem; }
+.brand::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--accent-2); }
+.nav__links { display: flex; align-items: center; gap: 1.6rem; }
+.nav__links a { text-decoration: none; color: var(--text-muted); font-size: 0.95rem; position: relative; padding: 0.2rem 0; transition: color 0.3s var(--ease); }
+.nav__links a::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 0; height: 1.5px; background: var(--accent); transition: width 0.35s var(--ease); }
+.nav__links a:hover { color: var(--text); }
+.nav__links a:hover::after { width: 100%; }
+.theme-toggle { background: var(--surface); border: 1px solid var(--border); color: var(--text);
+  width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: inline-grid; place-items: center;
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease), border-color 0.3s var(--ease); flex: none; }
+.theme-toggle:hover { transform: rotate(-12deg); border-color: var(--accent); }
+.theme-toggle svg { width: 19px; height: 19px; }
+.theme-toggle .moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .sun  { display: none; }
+  :root:not([data-theme="light"]) .theme-toggle .moon { display: block; }
+}
+:root[data-theme="dark"] .theme-toggle .sun  { display: none; }
+:root[data-theme="dark"] .theme-toggle .moon { display: block; }
+:root[data-theme="light"] .theme-toggle .sun  { display: block; }
+:root[data-theme="light"] .theme-toggle .moon { display: none; }
+.nav__burger { display: none; }
+
+/* ============================================================ BUTTONS ============================================================ */
+.btn { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.85rem 1.7rem; border-radius: 100px;
+  font-size: 0.98rem; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid transparent;
+  transition: transform 0.3s var(--ease), background 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease); }
+.btn--primary { background: var(--accent); color: var(--on-accent); box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--accent) 70%, transparent); }
+.btn--primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -8px color-mix(in srgb, var(--accent) 75%, transparent); }
+.btn--ghost { background: transparent; color: var(--text); border-color: var(--border); }
+.btn--ghost:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+/* ============================================================ HERO ============================================================ */
+.hero { position: relative; overflow: hidden; padding-block: clamp(3rem, 7vw, 5.5rem) clamp(3.5rem, 8vw, 7rem); }
+.hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.55; z-index: 0; pointer-events: none; }
+.hero::before { width: 46vw; height: 46vw; max-width: 560px; max-height: 560px; top: -12%; right: -8%;
+  background: radial-gradient(circle at 30% 30%, var(--accent-2), transparent 70%); }
+.hero::after { width: 40vw; height: 40vw; max-width: 480px; max-height: 480px; bottom: -18%; left: -10%;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 40%, transparent), transparent 70%); }
+.hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.hero__claim { max-width: 34ch; }
+.hero h1 span { color: var(--accent); font-style: italic; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.75rem; }
+.hero__photo { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius-lg); overflow: hidden;
+  background: var(--surface); box-shadow: 0 30px 60px -30px var(--shadow); border: 1px solid var(--border); }
+.ph { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--text-muted); gap: 0.5rem;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-2-soft) 70%, var(--surface)) 0%, var(--surface) 55%, var(--surface-2) 100%);
+  font-size: 0.85rem; letter-spacing: 0.06em; }
+.ph svg { width: 34px; height: 34px; opacity: 0.55; }
+.ph small { display: block; opacity: 0.75; }
+.disclaimer { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 2rem; padding: 0.55rem 1rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 100px; font-size: 0.82rem; color: var(--text-muted); }
+.disclaimer .dot { width: 22px; height: 22px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  font-size: 0.66rem; font-weight: 700; background: var(--accent-soft); color: var(--accent); }
+
+/* ============================================================ ÜBER MICH ============================================================ */
+.about__grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.about__photo { aspect-ratio: 3 / 4; }
+
+/* ============================================================ GEMEINSAME ZEIT ============================================================ */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease); }
+.card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px var(--shadow); border-color: var(--accent-2); }
+.card__icon { width: 48px; height: 48px; border-radius: 14px; margin-bottom: 1.1rem; display: grid; place-items: center;
+  background: var(--accent-2-soft); color: var(--accent); }
+.card__icon svg { width: 24px; height: 24px; }
+.card h3 { margin-bottom: 0.4rem; }
+.card p { margin: 0; color: var(--text-muted); font-size: 0.97rem; }
+
+/* ============================================================ GRUNDSÄTZE ============================================================ */
+.principles { background: var(--surface-2); }
+.principles__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem 2.5rem; margin-top: 2.5rem; }
+.principle { display: flex; gap: 1rem; align-items: flex-start; }
+.principle__num { font-family: var(--font-head); font-style: italic; font-size: 1.5rem; color: var(--accent); line-height: 1; flex: none; width: 2.2rem; }
+.principle h3 { font-size: 1.12rem; margin-bottom: 0.25rem; }
+.principle p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+
+/* ============================================================ GALERIE ============================================================ */
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.5rem; }
+.gallery__item { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 3 / 4; border: 1px solid var(--border); }
+.gallery__item:nth-child(2) { transform: translateY(1.5rem); }
+.gallery__item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s var(--ease); }
+.gallery__item:hover img { transform: scale(1.05); }
+.gallery__note { text-align: center; margin-top: 2rem; color: var(--text-muted); font-size: 0.9rem; }
+
+/* ============================================================ BUCHUNGSZEITEN ============================================================ */
+.hours { background: var(--surface-2); }
+.hours__note { margin-top: 1.75rem; padding: 1.1rem 1.4rem; max-width: 720px; background: var(--accent-2-soft); color: var(--text); border-radius: var(--radius); font-size: 0.95rem; }
+.cal { max-width: 720px; margin-top: 2.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(1.25rem, 3vw, 2rem); box-shadow: 0 24px 50px -36px var(--shadow); }
+.cal__embed { width: 100%; border-radius: var(--radius); overflow: hidden; }
+.cal__embed iframe { width: 100%; min-height: 560px; border: 0; border-radius: var(--radius); background: #fff; }
+.cal__setup { text-align: center; padding: 0.5rem 0.25rem; }
+.cal__setup-icon { width: 58px; height: 58px; margin: 0 auto 1.1rem; border-radius: 18px; display: grid; place-items: center; background: var(--accent-2-soft); color: var(--accent); }
+.cal__setup-icon svg { width: 28px; height: 28px; }
+.cal__setup h3 { margin-bottom: 0.5rem; }
+.cal__setup p { color: var(--text-muted); max-width: 54ch; margin-inline: auto; }
+.cal__setup-how { font-size: 0.9rem; margin-top: 1.1rem; }
+.cal__setup a { color: var(--accent); }
+.anfahrt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; margin-top: 1.75rem; max-width: 720px; padding: 1.4rem 1.6rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.anfahrt__text { min-width: 0; }
+.anfahrt__text .eyebrow { margin-bottom: 0.35rem; }
+.anfahrt__text #adresse { font-family: var(--font-head); font-style: italic; font-size: 1.2rem; color: var(--text); margin: 0 0 0.2rem; }
+
+/* ============================================================ KONTAKT ============================================================ */
+.contact__card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(2rem, 5vw, 3.5rem);
+  text-align: center; max-width: 640px; margin-inline: auto; box-shadow: 0 30px 60px -40px var(--shadow); }
+.contact__methods { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; margin-top: 1.75rem; }
+.contact__hint { margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-muted); }
+.impressum { max-width: 640px; margin-top: 1.5rem; font-size: 0.95rem; }
+.impressum p { margin-bottom: 0.9rem; }
+.impressum a { color: var(--accent); }
+
+/* ============================================================ FOOTER ============================================================ */
+.footer { border-top: 1px solid var(--border); padding-block: 2.5rem; color: var(--text-muted); font-size: 0.86rem; }
+.footer__inner { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
+.footer a { color: var(--text-muted); text-decoration: none; }
+.footer a:hover { color: var(--accent); }
+.footer__legal { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+
+/* ============================================================ ANIMATION ============================================================ */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+/* ============================================================ RESPONSIV ============================================================ */
+@media (max-width: 860px) {
+  .hero__grid, .about__grid { grid-template-columns: 1fr; }
+  .about__photo { order: -1; max-width: 420px; }
+  .hero__photo { max-width: 440px; margin-inline: auto; }
+  .gallery__item:nth-child(2) { transform: none; }
+  .nav__links { position: fixed; inset: 0 0 0 auto; width: min(78vw, 320px); flex-direction: column; align-items: flex-start; justify-content: center;
+    gap: 1.6rem; padding: 2rem; background: var(--surface); border-left: 1px solid var(--border); transform: translateX(100%); transition: transform 0.45s var(--ease); z-index: 60; }
+  .nav__links.open { transform: translateX(0); }
+  .nav__links a { font-size: 1.15rem; color: var(--text); }
+  .nav__burger { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; z-index: 61; }
+  .nav__burger span { display: block; width: 20px; height: 2px; background: var(--text); position: relative; transition: transform 0.35s var(--ease), opacity 0.2s var(--ease); }
+  .nav__burger span::before, .nav__burger span::after { content: ""; position: absolute; left: 0; width: 20px; height: 2px; background: var(--text); transition: transform 0.35s var(--ease); }
+  .nav__burger span::before { top: -6px; } .nav__burger span::after { top: 6px; }
+  .nav__burger.open span { background: transparent; }
+  .nav__burger.open span::before { transform: translateY(6px) rotate(45deg); }
+  .nav__burger.open span::after { transform: translateY(-6px) rotate(-45deg); }
+}
+@media (max-width: 540px) {
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .footer__inner { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================ NAV ============================ -->
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a href="#ankommen" class="brand">Kerstin&nbsp;Wien</a>
+    <nav class="nav__links" id="navLinks" aria-label="Hauptnavigation">
+      <a href="#ueber-mich">Über mich</a>
+      <a href="#gemeinsame-zeit">Gemeinsame Zeit</a>
+      <a href="#grundsaetze">Grundprinzipien</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#buchungszeiten">Begleitzeiten</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <div style="display:flex; align-items:center; gap:0.6rem;">
+      <button class="theme-toggle" id="themeToggle" aria-label="Hell/Dunkel umschalten" title="Hell/Dunkel">
+        <svg class="sun"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4 6.5 6.5 0 1020 14.5z"/></svg>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="Menü öffnen" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================ ANKOMMEN (HERO) ============================ -->
+<section class="hero" id="ankommen">
+  <div class="wrap hero__grid">
+    <div class="hero__claim reveal">
+      <span class="eyebrow">Wien · Begleitung &amp; Massage</span>
+      <h1>Niveau und Stil — <span>bei dir</span>.</h1>
+      <p class="lead">Ich bin gerne hier, um deinen stressigen Alltag zu bereichern und zu verbessern — diskret, einfühlsam und ganz in deiner Nähe.</p>
+      <div class="hero__cta">
+        <a href="#kontakt" class="btn btn--primary">Kontakt aufnehmen</a>
+        <a href="#ueber-mich" class="btn btn--ghost">Lerne mich kennen</a>
+      </div>
+      <div class="disclaimer">
+        <span class="dot">18+</span>
+        Diskret &amp; seriös · nur für Erwachsene
+      </div>
+    </div>
+    <div class="hero__photo reveal">
+      <img src="bilder/hero.jpg" alt="Kerstin — Begleitung in Wien" loading="eager"
+           style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%">
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ÜBER MICH ============================ -->
+<section id="ueber-mich">
+  <div class="wrap about__grid">
+    <div class="hero__photo about__photo reveal">
+      <img src="bilder/ueber-mich.jpg" alt="Kerstin" loading="lazy"
+           style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%">
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Lerne mich besser kennen</span>
+      <h2>Willkommen auf meiner Seite.</h2>
+      <p>Ich bin Kerstin — eine raffinierte, nette, ruhige, seriöse, aufgeschlossene, diskrete und einfühlsame österreichische, gewerblich selbständige Einzelunternehmerin. Ich biete professionelle Begleitservice-Dienstleistungen in Wien an (maximal bis 30&nbsp;Kilometer von der Stadtgrenze entfernt), im erotischen Bereich auf Zeit. Die Grundvoraussetzungen dafür sind Sauberkeit, Pflege und Gesundheit.</p>
+      <p>Ich bin voller Lebensfreude und vielfältig und sorge dafür, dass — wenn möglich — fast alle deine Wünsche wahr werden: eine abenteuerlustige junge Begleitdame für Hotelbesuche, die Luxus-Frau als Begleitung für Geschäftstreffen, oder die nette, ruhige, gebildete und fröhliche junge Frau, die du nach deinem Arbeitstag triffst.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ GEMEINSAME ZEIT ============================ -->
+<section id="gemeinsame-zeit">
+  <div class="wrap">
+    <div class="reveal" style="max-width:56ch">
+      <span class="eyebrow">Gemeinsame Zeit</span>
+      <h2>Für fast jeden Anlass.</h2>
+      <p class="lead">Ich bin sehr aufgeschlossen und begleite dich gerne — die Einzelheiten besprechen wir persönlich und in Ruhe vor Ort.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 00-7.1 0L12 7.3l-1.7-1.7a5 5 0 10-7.1 7.1L12 21.5l8.8-8.8a5 5 0 000-7.1z"/></svg></div>
+        <h3>Zweisamkeit</h3>
+        <p>Echte, ruhige Nähe — Zeit zu zweit, ganz ohne Hektik.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v12H4zM9 7V5a2 2 0 012-2h2a2 2 0 012 2v2"/></svg></div>
+        <h3>Business-Begleitung</h3>
+        <p>Als gepflegte Begleitung zu Geschäftstreffen und Anlässen.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.2-8.5C1 9 2.6 5.5 6 5.5c2 0 3.2 1.2 4 2.3.8-1.1 2-2.3 4-2.3 3.4 0 5 3.5 3.2 7C19 16.6 12 21 12 21z"/></svg></div>
+        <h3>Romantischer Ausflug</h3>
+        <p>Ein schöner gemeinsamer Ausflug — leicht, herzlich, unbeschwert.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14c2-2 5-2 7 0M6 10c1.5-1.5 4-1.5 5.5 0M12 20c3-3 6-3 8 0"/><circle cx="6" cy="6" r="1.5"/></svg></div>
+        <h3>Massage</h3>
+        <p>Verschiedene Massagearten, die deinem persönlichen Wohlbefinden dienen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ GRUNDPRINZIPIEN ============================ -->
+<section class="principles" id="grundsaetze">
+  <div class="wrap">
+    <div class="reveal" style="max-width:56ch">
+      <span class="eyebrow">Grundprinzipien &amp; Unternehmensphilosophie</span>
+      <h2>Worauf du dich verlassen kannst.</h2>
+      <p class="lead">Bei der ersten Kontaktaufnahme entscheide ich, ob ein Treffen zustande kommt. Grundlage sind diese Prinzipien.</p>
+    </div>
+    <div class="principles__grid">
+      <div class="principle reveal">
+        <div class="principle__num">01</div>
+        <div><h3>Diskretion</h3><p>Ich behandle meine Kunden höchst diskret — und bitte auch dich, diskret zu bleiben. Deine personenbezogenen Daten sind bei mir sicher.</p></div>
+      </div>
+      <div class="principle reveal">
+        <div class="principle__num">02</div>
+        <div><h3>Respekt</h3><p>Diskretion und Respekt werden vorausgesetzt. Begriffe wie „Baby", „Schatzi" oder „Darling" sowie sexuelle Erwähnungen außerhalb unseres Treffens sind nicht erwünscht — solche Anfragen werden ignoriert.</p></div>
+      </div>
+      <div class="principle reveal">
+        <div class="principle__num">03</div>
+        <div><h3>Zuverlässigkeit</h3><p>Zuverlässigkeit und Pünktlichkeit werden garantiert.</p></div>
+      </div>
+      <div class="principle reveal">
+        <div class="principle__num">04</div>
+        <div><h3>Sauberkeit &amp; Gesundheit</h3><p>Grundvoraussetzung für unsere Zeit sind Sauberkeit, Pflege und Gesundheit.</p></div>
+      </div>
+      <div class="principle reveal">
+        <div class="principle__num">05</div>
+        <div><h3>Honorar</h3><p>Die Zahlung des Honorars erfolgt ausschließlich in bar, innerhalb der ersten fünf Minuten unseres Treffens.</p></div>
+      </div>
+      <div class="principle reveal">
+        <div class="principle__num">06</div>
+        <div><h3>Terminvergabe</h3><p>Terminvergabe ausschließlich telefonisch, bei erkennbaren Telefonnummern und respektvoller Kontaktaufnahme.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ GALERIE ============================ -->
+<section id="galerie">
+  <div class="wrap">
+    <div class="reveal" style="max-width:56ch">
+      <span class="eyebrow">Gallerie</span>
+      <h2>Ein paar Eindrücke.</h2>
+      <p class="lead">Geschmackvoll und diskret — ein Gefühl davon, wie es mit mir ist.</p>
+    </div>
+    <div class="gallery">
+      <div class="gallery__item reveal"><img src="bilder/1.jpg" alt="Kerstin in Wien" loading="lazy"></div>
+      <div class="gallery__item reveal"><img src="bilder/2.jpg" alt="Kerstin in Wien" loading="lazy"></div>
+      <div class="gallery__item reveal"><img src="bilder/3.jpg" alt="Kerstin in Wien" loading="lazy"></div>
+    </div>
+    <p class="gallery__note">Die Bilder sind von mir mit großer Sorgfalt gewählt — alle original, top aktuell und nicht retuschiert.</p>
+  </div>
+</section>
+
+<!-- ============================ BEGLEITZEITEN ============================ -->
+<section class="hours" id="buchungszeiten">
+  <div class="wrap">
+    <div class="reveal" style="max-width:60ch">
+      <span class="eyebrow">Aktuelle Begleitzeiten</span>
+      <h2>Wann ich für dich Zeit habe.</h2>
+      <p class="lead">Bei spontanen Anfragen — mit genauer Adresse und Uhrzeit — bin ich in 1&nbsp;bis&nbsp;3&nbsp;Stunden bei dir. :)</p>
+      <p style="max-width:60ch">Außerhalb der Begleitzeiten kann ich dich nicht begleiten und nicht sofort antworten — das mache ich gerne, sobald ich kann. Im Terminkalender sind die aktuellen Begleitzeiten eingetragen; dort siehst du, wann ich keine Möglichkeit habe.</p>
+    </div>
+
+    <!-- Ihr eingebetteter Google-Kalender (read-only) -->
+    <div class="cal reveal" id="calBook">
+      <div id="cal-embed" class="cal__embed" aria-live="polite"></div>
+      <div class="cal__setup" id="calSetup">
+        <div class="cal__setup-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>
+        </div>
+        <h3>Hier erscheint Kerstins Google-Kalender</h3>
+        <p>Das ist derselbe Kalender, den Kerstin am Handy pflegt — trägt sie dort ihre Zeiten ein, erscheinen sie automatisch hier. Ihre Termine enthalten die Adresse, sodass am Handy direkt <strong>Google&nbsp;Maps</strong> mit <strong>Route&nbsp;&amp;&nbsp;Fahrzeit</strong> verfügbar ist.</p>
+        <p class="cal__setup-how"><strong>Einmalig verbinden:</strong> In Google&nbsp;Kalender den Kalender <em>„öffentlich"</em> freigeben → unter „Kalender integrieren" die <em>Einbettungs-URL</em> kopieren → in <code>index.html</code> oben im Script bei <code>GCAL_EMBED_URL</code> einsetzen. (Kalender-Konto: <code>kerstinbestmasseurin@gmail.com</code>.)</p>
+      </div>
+    </div>
+
+    <!-- Adresse & Anfahrt: Google Maps Route + Fahrzeit -->
+    <div class="anfahrt reveal" id="anfahrt">
+      <div class="anfahrt__text">
+        <span class="eyebrow">Adresse &amp; Anfahrt</span>
+        <p id="adresse">Wehlistraße&nbsp;82 · 1200&nbsp;Wien</p>
+        <p style="color:var(--text-muted); font-size:0.88rem; margin:0">Google Maps zeigt dir Route &amp; Fahrzeit.</p>
+      </div>
+      <a class="btn btn--primary" id="mapsBtn"
+         href="https://www.google.com/maps/dir/?api=1&amp;destination=Wehlistra%C3%9Fe+82,+1200+Wien"
+         target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Route in Google Maps
+      </a>
+    </div>
+
+    <div class="hours__note reveal">
+      <strong>So läuft die Terminvergabe:</strong> ausschließlich <em>telefonisch</em>, bei erkennbaren Telefonnummern.
+      Ihre Zeiten pflegt Kerstin bequem in der <strong>Google-Kalender-App</strong> am Handy — auch unterwegs;
+      der Kalender hier oben zeigt sie automatisch an. <em>(Preise/Dauer bei Bedarf hier ergänzen.)</em>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ KONTAKT ============================ -->
+<section id="kontakt">
+  <div class="wrap">
+    <div class="contact__card reveal">
+      <span class="eyebrow">Kontakt &amp; Impressum</span>
+      <h2>Bei Interesse — kontaktiere mich.</h2>
+      <p class="lead" style="margin-inline:auto; max-width:42ch">Ich bin gerne für dich da. Terminvergabe ausschließlich telefonisch, bei erkennbaren Nummern.</p>
+      <div class="contact__methods">
+        <a href="tel:+4366499565499" class="btn btn--primary">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.6a2 2 0 01-.5 2.1L8.1 9.5a16 16 0 006 6l1.1-1.1a2 2 0 012.1-.5c.8.3 1.7.5 2.6.6a2 2 0 011.7 2z"/></svg>
+          +43&nbsp;664&nbsp;99565499
+        </a>
+        <a href="mailto:kerstinbestmasseurin@gmail.com" class="btn btn--ghost">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          E-Mail schreiben
+        </a>
+      </div>
+      <p class="contact__hint">E-Mail: kerstinbestmasseurin@gmail.com<br>Nur für Erwachsene (18+). Bitte respektvoll und diskret.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ IMPRESSUM ============================ -->
+<section id="impressum">
+  <div class="wrap">
+    <span class="eyebrow">Kontakt &amp; Impressum</span>
+    <h2>Impressum</h2>
+    <div class="impressum reveal">
+      <p><strong>Kerstin Wien — Escort, Begleitung &amp; Massage</strong><br>
+      Wehlistraße 82 · 1200 Wien · Österreich</p>
+      <p>Telefon (mobil): <a href="tel:+4366499565499">+43 664 99565499</a><br>
+      E-Mail: <a href="mailto:kerstinbestmasseurin@gmail.com">kerstinbestmasseurin@gmail.com</a></p>
+      <p>Inhaltliche Verantwortung: A.&nbsp;B. · Kontaktdaten wie oben</p>
+      <p>Gewerbe: freies Gewerbe „Adressverlage und Direktmarketingunternehmen"<br>
+      Zuständige Behörde: Magistrat der Stadt Wien<br>
+      GISA-Zahl: 39801746 · Steuernummer: 08/489/4917<br>
+      Berufsrechtliche Regelungen: Magistrat der Stadt Wien</p>
+      <p style="color:var(--text-muted); font-size:0.85rem"><em>Datenschutz &amp; Geschäftsbedingungen: Inhalte liegen vor und werden noch ergänzt.</em></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div>© <span id="year">2026</span> Kerstin Wien · Begleitung &amp; Massage</div>
+    <nav class="footer__legal" aria-label="Rechtliches">
+      <a href="#kontakt">Kontakt &amp; Impressum</a>
+      <a href="#datenschutz">Datenschutz</a>
+      <a href="#agb">Geschäftsbedingungen</a>
+    </nav>
+  </div>
+  <!-- PLATZHALTER: Impressum, Datenschutz & Geschäftsbedingungen (in Österreich Pflicht) — Inhalte ergänzen. -->
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* — Theme: folgt System, manueller Umschalter überschreibt & merkt sich — */
+  var root = document.documentElement;
+  var toggle = document.getElementById("themeToggle");
+  try { var saved = localStorage.getItem("kerstin-theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+  function currentIsDark() {
+    var t = root.getAttribute("data-theme");
+    if (t) return t === "dark";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  toggle.addEventListener("click", function () {
+    var next = currentIsDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("kerstin-theme", next); } catch (e) {}
+  });
+
+  /* — Mobile-Menü — */
+  var burger = document.getElementById("burger");
+  var links = document.getElementById("navLinks");
+  function closeMenu() { links.classList.remove("open"); burger.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }
+  burger.addEventListener("click", function () {
+    var open = links.classList.toggle("open");
+    burger.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  links.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", closeMenu); });
+
+  /* — Nav-Schatten beim Scrollen — */
+  var nav = document.getElementById("nav");
+  function onScroll() { nav.classList.toggle("scrolled", window.scrollY > 8); }
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* — Sanftes Einblenden — */
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("is-visible"); });
+  }
+
+  /* ==========================================================
+     BEGLEITZEITEN — GOOGLE-KALENDER EINBETTEN
+     ----------------------------------------------------------
+     Kerstins bestehender Kalender (kerstinbestmasseurin@gmail.com).
+     In Google Kalender öffentlich freigeben und die Einbettungs-
+     URL („Kalender integrieren" → Einbettungscode, der src-Wert)
+     hier einsetzen. Leer lassen ("") → Einrichtungs-Karte.
+     Beispiel:
+       var GCAL_EMBED_URL = "https://calendar.google.com/calendar/embed?src=...%40gmail.com&ctz=Europe%2FVienna&mode=MONTH";
+     ========================================================== */
+  var GCAL_EMBED_URL = ""; /* <-- HIER die Einbettungs-URL ihres Google-Kalenders eintragen */
+
+  (function initCalendar() {
+    var embed = document.getElementById("cal-embed");
+    var setup = document.getElementById("calSetup");
+    if (!embed || !GCAL_EMBED_URL) return;   /* nicht konfiguriert → Einrichtungs-Karte bleibt */
+    if (setup) setup.style.display = "none";
+    var f = document.createElement("iframe");
+    f.src = GCAL_EMBED_URL;
+    f.title = "Begleitzeiten – Kalender";
+    f.setAttribute("loading", "lazy");
+    f.setAttribute("frameborder", "0");
+    f.setAttribute("scrolling", "no");
+    embed.appendChild(f);
+  })();
+
+  /* — Jahr im Footer — */
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
