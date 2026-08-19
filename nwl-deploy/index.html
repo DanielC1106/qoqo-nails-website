@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NWL — Next Wrestling League | Wrestling & Grappling Event Wien 2026</title>
+<meta name="description" content="NWL – Next Wrestling League: das erste europäische Wrestling- & Grappling-Event. Kampfsport / Ringen / Fight Night – erste Location: Wien, Österreich, 15. August 2026.">
+<meta name="keywords" content="Wrestling, Grappling, Kampfsport, Ringen, Fight Night, Wrestling Wien, Grappling Wien, Kampfsport Wien, Fight Night Wien, Wrestling Event Wien, Wrestling Event, Grappling Event, Kampfsport Event, Wrestling Österreich, Kampfsport Österreich, Fight Event, NWL, Next Wrestling League, Wien, Vienna, Austria, Europe, 2026">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="NWL — Next Wrestling League">
+<meta property="og:description" content="The first European Wrestling Event. First location: Austria. 15.08.2026.">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta property="og:url" content="https://nwl-prime.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NWL — Next Wrestling League">
+<meta name="twitter:description" content="The first European Wrestling Event. First location: Austria. 15.08.2026.">
+<meta name="twitter:image" content="assets/og-image.jpg">
+<meta name="theme-color" content="#05070A">
+<link rel="canonical" href="https://nwl-prime.com/">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SportsEvent",
+  "name":"NWL — Next Wrestling League",
+  "description":"Das erste europäische Wrestling- & Grappling-Event. Kampfsport / Ringen / Fight Night. Erste Location in Österreich.",
+  "sport":"Wrestling",
+  "startDate":"2026-08-15T18:00:00+02:00",
+  "eventStatus":"https://schema.org/EventScheduled",
+  "eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
+  "image":"https://nwl-prime.com/assets/og-image.jpg",
+  "url":"https://nwl-prime.com/",
+  "location":{"@type":"Place","name":"Wien, Österreich","address":{"@type":"PostalAddress","addressLocality":"Wien","addressCountry":"AT"}},
+  "organizer":{"@type":"Organization","name":"NWL — Next Wrestling League","url":"https://nwl-prime.com/"}
+}
+</script>
+<style>
+  :root{
+    --bg:#05070A; --fg:#ffffff;
+    --accent:#2D7BFF; --accent-2:#8FB8FF;
+    --silver:#C7CDD6; --muted:#8A94A6; --border:rgba(255,255,255,.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  body{font-family:'Inter',system-ui,sans-serif; color:var(--fg); background:var(--bg); min-height:100svh; overflow-x:hidden; -webkit-font-smoothing:antialiased}
+
+  /* ===== INTRO SPLASH ===== */
+  .intro{position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center;
+    background:#000; cursor:pointer;
+    transition:opacity .7s ease;}
+  .intro.hide{opacity:0; pointer-events:none}
+  .intro-video{width:min(96vw,1280px); max-height:88svh; height:auto; display:block;
+    filter:drop-shadow(0 0 60px rgba(45,123,255,.4))}
+  .intro-skip{position:fixed; bottom:34px; left:0; right:0; text-align:center;
+    font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.28em; text-transform:uppercase;
+    color:#3f4a5a; animation:fade 1s 1.8s ease both}
+  @keyframes introIn{0%{opacity:0; transform:scale(.9); filter:blur(8px)}100%{opacity:1; transform:scale(1); filter:blur(0)}}
+  @keyframes introBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+
+  /* ===== STAGE ===== */
+  .stage{position:relative; min-height:100svh; display:flex; flex-direction:column;
+    background:
+      radial-gradient(120% 80% at 50% -12%, rgba(45,123,255,.22), transparent 58%),
+      radial-gradient(100% 60% at 50% 118%, rgba(45,123,255,.12), transparent 60%),
+      var(--bg);
+    will-change:transform;}
+  .grid-ovl{position:absolute; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(160,190,255,.05) 0 1px, transparent 1px 44px),
+      repeating-linear-gradient(90deg, rgba(160,190,255,.05) 0 1px, transparent 1px 44px);
+    -webkit-mask-image:radial-gradient(125% 95% at 50% 35%, #000 38%, transparent 88%);
+    mask-image:radial-gradient(125% 95% at 50% 35%, #000 38%, transparent 88%)}
+
+  main{position:relative; z-index:2; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:44px 24px; gap:clamp(16px,3vh,30px)}
+
+  .top{display:flex; flex-direction:column; align-items:center; gap:12px; opacity:0}
+  .chip{display:inline-flex; align-items:center; gap:11px; font-family:'JetBrains Mono',monospace;
+    font-size:clamp(14px,3.1vw,20px); font-weight:700; letter-spacing:.34em; text-transform:uppercase; color:#fff;
+    padding:12px 26px; border:1px solid var(--border); border-radius:999px; background:rgba(45,123,255,.08)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:pulse 1.9s ease-in-out infinite}
+  .loc{font-family:'JetBrains Mono',monospace; font-size:clamp(11px,2.6vw,15px); font-weight:500; letter-spacing:.3em; text-transform:uppercase; color:var(--accent-2)}
+
+  .logo-wrap{position:relative; display:flex; justify-content:center; width:100%}
+  .logo{width:clamp(290px,70vw,620px); height:auto; display:block; filter:drop-shadow(0 12px 50px rgba(45,123,255,.5)); opacity:0}
+  .logo.hit{animation:slam .55s cubic-bezier(.16,.84,.3,1) forwards}
+  .shock{position:absolute; left:50%; top:50%; width:min(58vw,400px); aspect-ratio:1; border-radius:50%;
+    border:3px solid rgba(143,184,255,.7); transform:translate(-50%,-50%) scale(.2); opacity:0; pointer-events:none}
+  .shock.go{animation:shock .6s ease-out}
+
+  .kicker{font-family:'Anton',sans-serif; text-transform:uppercase; font-size:clamp(16px,3.6vw,30px); letter-spacing:.05em; color:#eef2f8; max-width:22ch; opacity:0}
+  .kicker b{color:var(--accent-2); font-weight:inherit}
+
+  .count{display:flex; gap:clamp(10px,3vw,26px); align-items:flex-start; opacity:0}
+  .cell{display:flex; flex-direction:column; align-items:center; gap:8px; min-width:clamp(58px,16vw,96px)}
+  .num{font-family:'JetBrains Mono',monospace; font-weight:700; font-variant-numeric:tabular-nums; font-size:clamp(38px,9vw,76px); line-height:1; letter-spacing:-.02em;
+    background:linear-gradient(180deg,#fff 8%,var(--silver) 60%,#707a8a 100%); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 0 30px rgba(45,123,255,.3)}
+  .lbl{font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:500; letter-spacing:.28em; text-transform:uppercase; color:var(--muted)}
+  .sep{font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--accent); font-size:clamp(30px,7vw,60px); line-height:1; opacity:.6; margin-top:2px}
+
+  .date{font-family:'JetBrains Mono',monospace; font-size:clamp(12px,2.8vw,15px); letter-spacing:.3em; color:#dde3ec; opacity:0}
+  .cta{display:inline-flex; align-items:center; gap:12px; font-family:'Anton',sans-serif; text-transform:uppercase; font-size:clamp(15px,3.2vw,19px); letter-spacing:.08em; color:#fff; text-decoration:none;
+    padding:16px 34px; border-radius:10px; background:linear-gradient(180deg,#3a86ff,#1f63e6); box-shadow:0 8px 26px rgba(45,123,255,.45),inset 0 1px 0 rgba(255,255,255,.25);
+    transition:transform .18s,box-shadow .18s,filter .18s; opacity:0}
+  .cta:hover{transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 12px 34px rgba(45,123,255,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+  .cta .arr{transition:transform .18s}
+  .cta:hover .arr{transform:translateX(5px)}
+  .hint{font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.26em; text-transform:uppercase; color:#566173; opacity:0; cursor:pointer}
+  .ig{display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); text-decoration:none; opacity:0; transition:color .15s}
+  .ig:hover{color:var(--accent-2)}
+  .ig svg{width:17px; height:17px; stroke-width:1.7}
+
+  footer{position:relative; z-index:2; text-align:center; padding:20px; font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.34em; text-transform:uppercase; color:#566173; opacity:0}
+
+  .flash{position:fixed; inset:0; z-index:60; pointer-events:none; opacity:0; background:radial-gradient(circle at 50% 44%, rgba(190,215,255,.95), rgba(45,123,255,.4) 38%, transparent 70%)}
+  .flash.go{animation:flash .5s ease-out}
+
+  /* entrance — erst nach dem Intro (.revealed) */
+  .stage.revealed .top   {animation:fade .7s .05s ease forwards}
+  .stage.revealed .kicker{animation:rise .7s .35s ease forwards}
+  .stage.revealed .count {animation:rise .7s .50s ease forwards}
+  .stage.revealed .date  {animation:fade .7s .65s ease forwards}
+  .stage.revealed .cta   {animation:rise .7s .75s ease forwards}
+  .stage.revealed .ig    {animation:fade .7s .9s ease forwards}
+  .stage.revealed .hint  {animation:fade .8s 1.5s ease forwards}
+  .stage.revealed footer {animation:fade .8s .95s ease forwards}
+
+  @keyframes fade{to{opacity:1}}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+  @keyframes slam{0%{opacity:0;transform:scale(1.7);filter:blur(12px) brightness(2.2)}55%{opacity:1;transform:scale(.93);filter:blur(0) brightness(1.35)}100%{opacity:1;transform:scale(1);filter:blur(0) brightness(1)}}
+  @keyframes shock{0%{opacity:.75;transform:translate(-50%,-50%) scale(.18)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.6)}}
+  @keyframes flash{0%{opacity:0}9%{opacity:.9}100%{opacity:0}}
+  @keyframes quake{0%,100%{transform:translate(0,0)}10%{transform:translate(-7px,5px)}20%{transform:translate(8px,-6px)}30%{transform:translate(-9px,-4px)}40%{transform:translate(7px,7px)}50%{transform:translate(-6px,3px)}60%{transform:translate(7px,-5px)}70%{transform:translate(-5px,6px)}80%{transform:translate(5px,-4px)}90%{transform:translate(-3px,2px)}}
+  .stage.quake{animation:quake .6s cubic-bezier(.36,.07,.19,.97)}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important}
+    .top,.kicker,.count,.date,.cta,.hint,footer{opacity:1!important;transform:none!important}
+    .logo{opacity:1!important} .intro{display:none!important}
+  }
+</style>
+</head>
+<body>
+  <!-- INTRO: nur das Logo, groß/HD -->
+  <div class="intro" id="intro">
+    <video class="intro-video" id="introVideo" autoplay muted playsinline preload="auto" poster="assets/intro-poster.jpg">
+      <source src="assets/intro.mp4" type="video/mp4">
+    </video>
+    <p class="intro-skip">Tippen zum Überspringen</p>
+  </div>
+
+  <div class="stage" id="stage">
+    <h1 class="sr-only">NWL — Next Wrestling League · Erstes europäisches Wrestling- &amp; Grappling-Event · Kampfsport / Ringen · Wien, Österreich · 15. August 2026</h1>
+    <div class="grid-ovl"></div>
+
+    <main>
+      <div class="top">
+        <span class="chip"><span class="dot"></span>Coming Soon</span>
+        <p class="loc">First Location: Austria</p>
+      </div>
+
+      <div class="logo-wrap">
+        <img class="logo" id="logo" src="assets/nwl-logo-trans.png" alt="NWL — Next Wrestling League">
+        <div class="shock" id="shock"></div>
+      </div>
+
+      <p class="kicker">First <b>European</b> Wrestling Event</p>
+
+      <div class="count" aria-label="Countdown to the event">
+        <div class="cell"><span class="num" id="d">00</span><span class="lbl">Days</span></div>
+        <span class="sep">:</span>
+        <div class="cell"><span class="num" id="h">00</span><span class="lbl">Hrs</span></div>
+        <span class="sep">:</span>
+        <div class="cell"><span class="num" id="m">00</span><span class="lbl">Min</span></div>
+        <span class="sep">:</span>
+        <div class="cell"><span class="num" id="s">00</span><span class="lbl">Sec</span></div>
+      </div>
+
+      <p class="date">15 · 08 · 2026</p>
+      <a class="cta" href="landing.html">Event Info <span class="arr">→</span></a>
+      <a class="ig" href="https://www.instagram.com/kukaev_74" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+      <span class="hint" id="hint">▶ Tap for the impact</span>
+    </main>
+
+    <footer>NWL · Next Wrestling League · Austria 2026</footer>
+  </div>
+
+  <div class="flash" id="flash"></div>
+
+  <script>
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var intro=document.getElementById('intro'), stage=document.getElementById('stage'),
+        logo=document.getElementById('logo'), shock=document.getElementById('shock'), flash=document.getElementById('flash'),
+        introVideo=document.getElementById('introVideo');
+    function restart(el,cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+    function impact(){
+      if(reduce){ logo.style.opacity=1; return; }
+      restart(logo,'hit'); restart(shock,'go'); restart(flash,'go'); restart(stage,'quake');
+    }
+
+    var revealed=false;
+    function reveal(){
+      if(revealed) return; revealed=true;
+      if(introVideo){ try{ introVideo.pause(); }catch(e){} }
+      intro.classList.add('hide');
+      stage.classList.add('revealed');   // Seite glänzt rein (Cascade)
+      impact();                          // Erdbeben-Einschlag
+      setTimeout(function(){ intro.style.display='none'; }, 750);
+    }
+
+    if(reduce){
+      intro.style.display='none';
+      stage.classList.add('revealed'); logo.style.opacity=1; revealed=true;
+    } else {
+      if(introVideo){
+        introVideo.addEventListener('ended', reveal);          // weiter, wenn das Intro-Video endet
+        var p=introVideo.play();
+        if(p && p.catch){ p.catch(function(){ setTimeout(reveal, 2500); }); } // Autoplay blockiert → kurz, dann weiter
+      }
+      setTimeout(reveal, 11000);                 // Sicherheits-Fallback
+      intro.addEventListener('click', reveal);   // Tippen überspringt das Intro
+    }
+    // Nach dem Reveal: Tap wiederholt den Einschlag
+    document.addEventListener('click', function(e){ if(e.target.closest('a')) return; if(revealed) impact(); });
+
+    // Countdown — 15 Aug 2026, 18:00 Austria (CEST). Time is a placeholder.
+    var target=new Date('2026-08-15T18:00:00+02:00').getTime();
+    var d=document.getElementById('d'),h=document.getElementById('h'),m=document.getElementById('m'),s=document.getElementById('s');
+    function pad(n){return (n<10?'0':'')+n;}
+    function tick(){
+      var diff=target-Date.now();
+      if(diff<=0){d.textContent=h.textContent=m.textContent=s.textContent='00';clearInterval(t);return;}
+      var sec=Math.floor(diff/1000);
+      d.textContent=pad(Math.floor(sec/86400));
+      h.textContent=pad(Math.floor(sec%86400/3600));
+      m.textContent=pad(Math.floor(sec%3600/60));
+      s.textContent=pad(sec%60);
+    }
+    tick(); var t=setInterval(tick,1000);
+  </script>
+</body>
+</html>
